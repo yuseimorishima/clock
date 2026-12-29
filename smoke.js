@@ -257,7 +257,7 @@ function seasonCourier(e,season){
 }
 let last=-1000, lastCycle=-1, digits="",points=[];
 function paint(now){
- const date=new Date(), season=CabinSeasons.switchTo(date), holiday=advent(date), sky=CabinSky.paint(date), light=sky.smokeLight;
+ const date=new Date(), season=CabinSeasons.switchTo(date), holiday=season.key==="christmas"&&season.manual?{lit:12,star:true}:advent(date), sky=CabinSky.paint(date), light=sky.smokeLight;
  const t=reduce.matches?5400:now+240, cycle=Math.floor(t/PERIOD), age=t%PERIOD, actual=localTime(date);
  if(cycle!==lastCycle||(!digits)||(reduce.matches&&actual!==digits)){
   digits=actual;lastCycle=cycle;points=makeDots(digits);cv.setAttribute("aria-label","煙突のけむり時計、現在 "+digits);

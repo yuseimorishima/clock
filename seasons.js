@@ -18,11 +18,16 @@ const themes={
 };
 const monthKeys=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','christmas'];
 function keyFor(d){return d.getMonth()===11&&d.getDate()>25?'yearend':monthKeys[d.getMonth()]}
-function themeFor(d){return {key:keyFor(d),...themes[keyFor(d)]}}
+function themeFor(d,selection='auto'){const key=Object.hasOwn(themes,selection)?selection:keyFor(d);return {key,...themes[key],manual:selection!=='auto'&&Object.hasOwn(themes,selection)}}
 if(typeof module!=='undefined'){module.exports={themes,keyFor,themeFor};return;}
 const img=document.querySelector('.room img'),room=document.querySelector('.room'),layer=document.getElementById('season-scene'),ctx=layer.getContext('2d');
 const W=1536,H=1024;
 let current=null,ready=false;
+const chooser=document.getElementById('season-mode');
+let choice='auto';try{const saved=sessionStorage.getItem('cabin-season-selection-v1');if(saved==='auto'||Object.hasOwn(themes,saved))choice=saved;}catch{}
+chooser.value=choice;
+chooser.addEventListener('change',()=>{choice=chooser.value;try{sessionStorage.setItem('cabin-season-selection-v1',choice);}catch{}});
+
 const rand=n=>{const v=Math.sin(n*73.218+5.29)*43758.5453;return v-Math.floor(v)};
 function path(g,d,fill,stroke,width=1){const p=new Path2D(d);if(fill){g.fillStyle=fill;g.fill(p)}if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.lineCap='round';g.lineJoin='round';g.stroke(p)}return p}
 function oval(g,x,y,rx,ry,color,a=0){g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,a,0,Math.PI*2);g.fill()}
@@ -132,9 +137,9 @@ function seasonalGarden(g,t){
  }else{planter(g,1125,951,t,.84);planter(g,1431,988,t,1.15);if(p==='autumn'){for(let i=0;i<8;i++)oval(g,1210+rand(i)*174,970+rand(i+8)*33,8,3,i%2?'#b97742':'#b64f3b',rand(i+81)*3)}}
 }
 function switchTo(date){
- const next=themeFor(date);if(!img.complete||!img.naturalWidth)return next;
- if(current?.key===next.key&&ready)return current;
- current=next;room.dataset.season=next.key;layer.dataset.season=next.key;
+ const next=themeFor(date,choice);if(!img.complete||!img.naturalWidth)return next;
+ if(current?.key===next.key&&ready){current=next;room.dataset.seasonMode=choice;return current;}
+ current=next;room.dataset.season=next.key;room.dataset.seasonMode=choice;layer.dataset.season=next.key;
  layer.hidden=next.key==='christmas';
  if(next.key==='christmas'){ctx.clearRect(0,0,W,H)}else landscape(next);
  room.style.setProperty('--season-ground',next.land?.[2]||'#f6f0ea');
@@ -179,5 +184,5 @@ function seasonalOwned(g,t,theme,owned,claimed){
  if(claimed>=2)planter(g,284,914,theme,.42);
  if(claimed>=3)planter(g,1235,968,theme,1.04);
 }
-globalThis.CabinSeasons={themeFor,switchTo,particles,seasonalOwned,get scene(){return layer},get active(){return current||themeFor(new Date())},get ready(){return ready}};
+globalThis.CabinSeasons={themeFor,switchTo,particles,seasonalOwned,get scene(){return layer},get active(){return current||themeFor(new Date(),choice)},get ready(){return ready}};
 })();

@@ -143,6 +143,7 @@ function tick(now){
  phase=state.tick(activeTime);
  if(activeTime===0&&now>0)phase=state.tick(activeTime);
  const id=phase.pending?.[0]||"";
+ const giftLabel=CabinSeasons.active.key==="christmas"?"サンタのプレゼントを開ける":"季節のプレゼントを開ける";if(gift.getAttribute("aria-label")!==giftLabel)gift.setAttribute("aria-label",giftLabel);
  if(gift.dataset.id!==id){
   gift.dataset.id=id;gift.hidden=!id;
   if(id){

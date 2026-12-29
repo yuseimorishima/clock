@@ -34,6 +34,9 @@ dialog form{display:flex;justify-content:flex-end;gap:8px}
 dialog button{font:inherit;padding:6px 12px;background:#f3dec4;color:#503628;border:1px solid #b58b68;border-radius:7px;cursor:pointer}
 dialog button[value=clear]{background:#a04b42;color:#fff7ec}
 #bgm-toggle{position:fixed;z-index:3;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border:1px solid #bc9876;border-radius:22px;background:#fff6eadb;color:#654431;font:600 14px system-ui;text-decoration:none;cursor:pointer}
+#season-mode{position:fixed;z-index:3;right:calc(max(12px,env(safe-area-inset-right)) + 54px);top:max(12px,env(safe-area-inset-top));max-width:calc(100vw - 160px);min-height:44px;appearance:none;padding:0 30px 0 13px;border:1px solid #bc9876;border-radius:22px;background:#fff6eadb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23654431' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center;color:#654431;font:600 14px system-ui;cursor:pointer}
+#season-mode:focus-visible{outline:2px solid #674637;outline-offset:2px}
+@media(max-width:400px){#season-mode{font-size:12px;padding-left:8px;padding-right:23px;max-width:calc(100vw - 155px);background-position:right 5px center}}
 #bgm-toggle:hover,#bgm-toggle:focus-visible{background:#fff6ea;outline:2px solid #674637;outline-offset:2px}
 #bgm-toggle[aria-pressed=true]{background:#674637;border-color:#674637;color:#fff6ea}
 #bgm-credit{position:fixed;z-index:3;left:max(12px,env(safe-area-inset-left));top:calc(max(12px,env(safe-area-inset-top)) + 48px);font:14px/1.5 system-ui;color:#654431}
@@ -41,7 +44,7 @@ dialog button[value=clear]{background:#a04b42;color:#fff7ec}
 #bgm-credit p{max-width:min(290px,calc(100vw - 28px));margin:4px 0 0;padding:10px 12px;border:1px solid #bc9876;border-radius:10px;background:#fff6ea}
 #bgm-credit a{color:#654431}
 </style>
-<script src="seasons.js?v=1" defer></script><script src="gifts.js?v=9" defer></script><script src="sky.js?v=2" defer></script><script src="smoke.js?v=16" defer></script>
+<script src="seasons.js?v=2" defer></script><script src="gifts.js?v=10" defer></script><script src="sky.js?v=2" defer></script><script src="smoke.js?v=17" defer></script>
 <script src="hearth-bgm.js?v=1" defer></script>
 </head>
 <body><main class="room"><img src="cabin-empty.webp" alt="雪の中のクリスマスの家。季節のプレゼントを開けると飾りが増えます。"><canvas id="season-scene" width="1536" height="1024" aria-hidden="true" hidden></canvas><canvas id="sky" width="1536" height="1024" aria-hidden="true"></canvas><canvas id="smoke" width="1536" height="1024" role="img" aria-label="煙突のけむり時計"></canvas>
@@ -54,6 +57,7 @@ dialog button[value=clear]{background:#a04b42;color:#fff7ec}
 <span class="sr" id="gift-status" role="status" aria-live="polite"></span>
 <dialog id="reset-dialog" aria-label="飾りをリセット"><p>飾りとドアの進み具合をリセットして、最初から遊ぶ？</p><form method="dialog"><button value="cancel" autofocus>戻る</button><button value="clear">全部消す</button></form></dialog>
 </main>
+<label class="sr" for="season-mode">季節を選ぶ</label><select id="season-mode" aria-label="季節を選ぶ" title="自動で今日の季節にするか、好きな季節を選べます"><option value="auto">季節：自動</option><option value="jan">1月・お正月</option><option value="feb">2月・冬の森</option><option value="mar">3月・ひな祭り</option><option value="apr">4月・桜</option><option value="may">5月・新緑</option><option value="jun">6月・紫陽花</option><option value="jul">7月・七夕</option><option value="aug">8月・ひまわり</option><option value="sep">9月・お月見</option><option value="oct">10月・ハロウィン</option><option value="nov">11月・紅葉</option><option value="christmas">12月・クリスマス</option><option value="yearend">12月・年越し</option></select>
 <button type="button" id="bgm-toggle" aria-pressed="false" title="焚き火とジャズを再生">♫ BGM</button>
 <audio id="hearth-bgm" preload="none" loop data-track="https://christmas-smoke-clock.buzzyterrapin32.chatgpt.site/fireplace-docks-jazz.mp3"></audio>
 <details id="bgm-credit"><summary>音源</summary>
