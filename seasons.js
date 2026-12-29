@@ -118,7 +118,7 @@ function seasonalGarden(g,t){
   // Shimekazari and understated red-white mizuhiki, above the arch and not over the button.
   shime(g,990,770);
   kagami(g,231,879,1.04);
-  if(t.key==='yearend'){rect(g,752,849,68,8,3,'#9b7552');rect(g,759,857,6,57,2,'#9b7552');rect(g,807,857,6,57,2,'#9b7552');oval(g,785,842,23,7,'#65463b');oval(g,785,840,18,5,'#bd9468');for(let i=0;i<5;i++)line(g,'#ead5ad',1,[775,838+i],[795,837+i]);line(g,'#9b7552',2,[777,829],[805,845]);} 
+  if(t.key==='yearend'){rect(g,664,681,53,5,2,'#9b7552');oval(g,691,675,19,6,'#65463b');oval(g,691,673,15,4,'#bd9468');for(let i=0;i<5;i++)line(g,'#ead5ad',1,[682,671+i],[700,670+i]);line(g,'#9b7552',2,[684,663],[707,676]);} 
  }else if(p==='plum'){rect(g,189,894,108,10,3,'#a65c52');doll(g,218,892,.86,'#687eae');doll(g,268,892,.86,'#cb817b');planter(g,1147,948,t,.9);
  }else if(p==='sakura'){planter(g,1132,951,t,1);g.save();g.translate(1260,976);path(g,'M-70 -23H35L66 12H-47Z','#d5a2a8');for(let i=0;i<6;i++)line(g,'#f6dfca',2,[-60+i*17,-22],[-41+i*18,11]);oval(g,-12,-8,17,5,'#f5e9d0');for(let i=0;i<3;i++)oval(g,-23+i*11,-10,5,5,['#e8b7bc','#f5e9d0','#a6b68b'][i]);g.restore();
  }else if(p==='flower'){line(g,'#846d54',4,[1410,955],[1410,717]);oval(g,1410,715,7,7,'#e4c07c');fish(g,1291,740,112,'#687e9c');fish(g,1312,778,91,'#b65f53');fish(g,1331,816,72,'#6f9c76');planter(g,1148,948,t,1);

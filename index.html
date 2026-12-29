@@ -26,7 +26,7 @@ body{display:grid;place-items:center;min-height:100svh;background:linear-gradien
 #bonus-gift{left:80.8%;bottom:6.5%;--gw:62;--gh:53;--wrap:#557b96}
 #bonus-gift::after{content:attr(data-marks);position:absolute;bottom:-3px;left:50%;transform:translate(-50%,100%);color:#775537;letter-spacing:.13em;font:12px system-ui;white-space:nowrap;pointer-events:none}
 button:focus-visible{outline:2px solid #613e2f;outline-offset:3px}
-#reset-gifts{position:absolute;z-index:2;right:12px;top:12px;width:44px;height:44px;background:#fff6e8b8;color:#704b3a;border:1px solid #bd9876;border-radius:50%;font:24px system-ui;cursor:pointer}
+#reset-gifts{position:fixed;z-index:2;right:12px;top:12px;width:44px;height:44px;background:#fff6e8b8;color:#704b3a;border:1px solid #bd9876;border-radius:50%;font:24px system-ui;cursor:pointer}
 dialog{font:16px/1.6 system-ui;color:#4e342b;background:#fff6e8;border:1px solid #ad8565;border-radius:15px;padding:18px 24px;box-shadow:0 12px 40px #36251938;max-width:calc(100vw - 28px)}
 dialog::backdrop{background:#22384762}
 dialog p{margin:0 0 14px}
@@ -44,7 +44,7 @@ dialog button[value=clear]{background:#a04b42;color:#fff7ec}
 #bgm-credit p{max-width:min(290px,calc(100vw - 28px));margin:4px 0 0;padding:10px 12px;border:1px solid #bc9876;border-radius:10px;background:#fff6ea}
 #bgm-credit a{color:#654431}
 </style>
-<script src="seasons.js?v=2" defer></script><script src="gifts.js?v=10" defer></script><script src="sky.js?v=2" defer></script><script src="smoke.js?v=17" defer></script>
+<script src="seasons.js?v=3" defer></script><script src="seasonal-decor.js?v=2" defer></script><script src="gifts.js?v=11" defer></script><script src="sky.js?v=2" defer></script><script src="smoke.js?v=17" defer></script>
 <script src="hearth-bgm.js?v=1" defer></script>
 </head>
 <body><main class="room"><img src="cabin-empty.webp" alt="雪の中のクリスマスの家。季節のプレゼントを開けると飾りが増えます。"><canvas id="season-scene" width="1536" height="1024" aria-hidden="true" hidden></canvas><canvas id="sky" width="1536" height="1024" aria-hidden="true"></canvas><canvas id="smoke" width="1536" height="1024" role="img" aria-label="煙突のけむり時計"></canvas>
@@ -53,10 +53,10 @@ dialog button[value=clear]{background:#a04b42;color:#fff7ec}
 <svg viewBox="0 0 60 60" preserveAspectRatio="none" aria-hidden="true"><rect x="6" y="22" width="48" height="34" rx="5" class="wrap"/><rect x="3" y="17" width="54" height="13" rx="4" class="wrap"/><path d="M7 30h46v3H7z" fill="#774537" opacity=".23"/><path d="M26 18h8v38h-8z" fill="#f5d08a"/><path d="M30 19C20 17 13 12 17 7c5-5 12 3 13 9 2-6 10-14 14-9 4 5-5 10-14 12z" fill="none" stroke="#f5d08a" stroke-width="4" stroke-linecap="round"/></svg>
 </button>
 <button type="button" id="bonus-gift" aria-label="ひみつのプレゼントを開ける" title="ひみつのプレゼント" hidden></button>
-<button type="button" id="reset-gifts" aria-label="最初から" title="最初から" hidden>↺</button>
 <span class="sr" id="gift-status" role="status" aria-live="polite"></span>
 <dialog id="reset-dialog" aria-label="飾りをリセット"><p>飾りとドアの進み具合をリセットして、最初から遊ぶ？</p><form method="dialog"><button value="cancel" autofocus>戻る</button><button value="clear">全部消す</button></form></dialog>
 </main>
+<button type="button" id="reset-gifts" aria-label="最初から" title="最初から" hidden>↺</button>
 <label class="sr" for="season-mode">季節を選ぶ</label><select id="season-mode" aria-label="季節を選ぶ" title="自動で今日の季節にするか、好きな季節を選べます"><option value="auto">季節：自動</option><option value="jan">1月・お正月</option><option value="feb">2月・冬の森</option><option value="mar">3月・ひな祭り</option><option value="apr">4月・桜</option><option value="may">5月・新緑</option><option value="jun">6月・紫陽花</option><option value="jul">7月・七夕</option><option value="aug">8月・ひまわり</option><option value="sep">9月・お月見</option><option value="oct">10月・ハロウィン</option><option value="nov">11月・紅葉</option><option value="christmas">12月・クリスマス</option><option value="yearend">12月・年越し</option></select>
 <button type="button" id="bgm-toggle" aria-pressed="false" title="焚き火とジャズを再生">♫ BGM</button>
 <audio id="hearth-bgm" preload="none" loop data-track="https://christmas-smoke-clock.buzzyterrapin32.chatgpt.site/fireplace-docks-jazz.mp3"></audio>

@@ -135,7 +135,7 @@ door.addEventListener("click",()=>{
 bonus.addEventListener("click",()=>{
  const prize=secret.claim();if(!prize)return;
  doorRewardAt=activeTime;syncDoor();
- status.textContent=prize+"が届きました。"+(secret.remaining?" ひみつのプレゼントはあと"+secret.remaining+"個。":"");
+ status.textContent=(CabinSeasons.active.key==="christmas"?prize:["季節の吊り飾り","季節の動物の置物","季節の花鉢"][secret.claimed-1])+"が届きました。"+(secret.remaining?" ひみつのプレゼントはあと"+secret.remaining+"個。":"");
  if(!secret.remaining)door.focus({preventScroll:true});
 });
 function tick(now){
@@ -161,7 +161,7 @@ function tick(now){
 gift.addEventListener("click",()=>{
  const prize=state.open(activeTime);if(!prize)return;
  gift.hidden=true;reset.hidden=false;reset.focus({preventScroll:true});
- status.textContent=(CabinSeasons.active.key==="christmas"?prize[1]:"季節の飾り")+"が届きました。"+(prize[0]==="sky-sleigh"&&CabinSeasons.active.key==="christmas"?"空の右端を見てみよう。":"")+(state.owned.size===C.length?"すべての飾りがそろいました。":"");
+ status.textContent=(CabinSeasons.active.key==="christmas"?prize[1]:(SeasonDecor.objectFor(prize[0],CabinSeasons.active)?.name||"季節の飾り"))+"が届きました。"+(prize[0]==="sky-sleigh"&&CabinSeasons.active.key==="christmas"?"空の右端を見てみよう。":"")+(state.owned.size===C.length?"すべての飾りがそろいました。":"");
 });
 reset.addEventListener("click",()=>{if(state.owned.size||secret.count){ask.returnValue="";ask.showModal();}});
 ask.addEventListener("close",()=>{if(ask.returnValue==="clear"){state.reset(activeTime);secret.reset();resident.reset();
@@ -548,18 +548,19 @@ function paintSecretDecor(){
   g.restore();
  }
 }
-const holidayOnly=new Set(["tree","wreath","garland","stockings","star","gingerbread","music","nutcracker","minitree","deer","welcome","poinsettia","icicle-lights","letter-desk","ginger-friends","loft-star","sky-sleigh","snow-globe","arch","yardlights"]);
-const winterOnly=new Set(["snowman","sleigh","igloo","snow-fox","penguin","skates","ski-rack","ice-rink","fence","pinwheel","tiny-cabin","feeder","cocoa-cart"]);
 function paint(ctx,t,dateState,date,season){
- const christmas=season.key==="christmas",winter=season.weather==="snow";
+ const christmas=season.key==="christmas";
  g=ctx;const current=state.last,doorAmount=paintDoor();
- for(const id of layers)if(state.owned.has(id)&&(christmas||(!holidayOnly.has(id)&&(winter||!winterOnly.has(id))))){
-  g.save();if(!reduce.matches&&current?.id===id)g.globalAlpha=Math.min(1,.27+(activeTime-current.at)/620);
-  if(doorAmount&&(id==="wreath"||id==="bell"||id==="skates")){g.translate(951,0);g.scale(1-.76*doorAmount,1);g.translate(-951,0);}
-  giftArt(id,t,dateState);g.restore();
+ if(christmas){
+  for(const id of layers)if(state.owned.has(id)){
+   g.save();if(!reduce.matches&&current?.id===id)g.globalAlpha=Math.min(1,.27+(activeTime-current.at)/620);
+   if(doorAmount&&(id==="wreath"||id==="bell"||id==="skates")){g.translate(951,0);g.scale(1-.76*doorAmount,1);g.translate(-951,0);}
+   giftArt(id,t,dateState);g.restore();
+  }
+  paintSecretDecor();paintSkyGift();paintResident(date.getHours());
+ }else{
+  SeasonDecor.paint(g,t,season,state.owned,secret.claimed,!reduce.matches&&current&&activeTime-current.at<620?current.id:null);
  }
- if(christmas){paintSecretDecor();paintSkyGift();paintResident(date.getHours());}
- else CabinSeasons.seasonalOwned(g,t,season,state.owned,secret.claimed);
  if(!reduce.matches&&current&&activeTime-current.at<900){const u=(activeTime-current.at)/900;g.save();g.globalAlpha=1-u;const x=1070,y=929;for(let i=0;i<6;i++)star(x+Math.cos(i)*u*62,y-16+Math.sin(i)*u*32,3+4*(1-u),cream);g.restore();}
 }
 globalThis.CabinGifts={tick,paint};
