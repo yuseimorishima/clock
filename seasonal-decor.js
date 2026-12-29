@@ -63,9 +63,21 @@ const rows=[
  ["sock-mouse","floor","毛糸のネズミ:mouse","小さな編みウサギ:rabbit","貝殻のカニ:crab","布のリス:squirrel"],
  ["ginger-friends","sill","招き猫の小物:cat","ひな人形:dolls","小さなシーグラス:shellframe","栗の人形:dolls"],
  ["sky-sleigh","skyGarden","凧揚げ:kite","燕の空飾り:bird","風に泳ぐ鯉:fish","紅葉の風船:kite"],
- ["bed","bed","冬の厚い布団:bed","春の花柄ベッド:bed","夏の薄掛けベッド:bed","秋色のベッド:bed"]
+ ["bed","bed","冬の厚い布団:bed","春の花柄ベッド:bed","夏の薄掛けベッド:bed","秋色のベッド:bed"],
+ ["tea-set","extraShelf","赤いティーポット:teapot","花柄のティーポット:teapot","冷茶のガラスピッチャー:pitcher","栗色の急須:teapot"],
+ ["camera","extraShelf","クラシックカメラ:camera","花見用カメラ:camera","水色カメラ:camera","紅葉観察用の双眼鏡:binoculars"],
+ ["postcards","extraShelf","雪の絵はがき:postcard","春の絵はがき:postcard","海の絵はがき:postcard","山の絵はがき:postcard"],
+ ["herb-bottles","extraWall","スパイスの小瓶:bottles","花の種瓶:bottles","フルーツシロップ瓶:bottles","木の実の保存瓶:bottles"],
+ ["telescope","extraWall","星空の望遠鏡:telescope","小鳥観察の双眼鏡:binoculars","海の望遠鏡:telescope","月の望遠鏡:telescope"],
+ ["distant-station","ridge","雪の小さな駅舎:station","花の小さな駅舎:station","海辺の小さな駅舎:station","山の小さな駅舎:station"],
+ ["footbridge","ridge","雪の木の橋:bridge","春の花かご橋:bridge","水辺の桟橋:bridge","紅葉の木の橋:bridge"],
+ ["weather-vane","ridge","雪原の風見鶏:vane","春の風見鶏:vane","海鳥の風見鶏:vane","秋風の風見鶏:vane"],
+ ["mushroom-patch","leftExtras","雪の木の実:mushrooms","野花の小さな寄せ植え:tulips","草むらの小さなきのこ:mushrooms","きのこの群生:mushrooms"],
+ ["umbrella-stand","leftExtras","温かい色の傘立て:umbrella","花柄の傘:umbrella","日傘と傘立て:umbrella","木の葉の傘:umbrella"],
+ ["picnic-hamper","leftExtras","冬のランチバスケット:hamper","花見のお弁当箱:hamper","ピクニックバスケット:hamper","収穫のバスケット:hamper"],
+ ["bird-flight","skyExtra","冬空の鳥たち:flock","春を告げるツバメ:flock","空を飛ぶカモメ:flock","渡り鳥の群れ:flock"]
 ];
-const seasonGroup=key=>['yearend','jan','feb'].includes(key)?0:['mar','apr','may'].includes(key)?1:['jun','jul','aug'].includes(key)?2:3;
+const seasonGroup=key=>['christmas','yearend','jan','feb'].includes(key)?0:['mar','apr','may'].includes(key)?1:['jun','jul','aug'].includes(key)?2:3;
 const byId=new Map(rows.map((r,i)=>[r[0],{row:r,i}]));
 const monthly={
  yearend:{star:"正月の紙飾り:paperstar",mug:"温かい年越し茶:cup",cookies:"年越しの干菓子:plate",garden:"雪の庭"},
@@ -189,6 +201,19 @@ function art(g,o,t,tm){const type=o.type,A=t.accent,F=t.flower,T=t.tree,season=s
  case 'dolls':for(let i=0;i<2;i++){let x=-19+i*38;poly(g,i?F:A,[x,-57],[x-17,-2],[x+17,-2]);oval(g,x,-66,12,12,cream);oval(g,x,-78,12,5,ink);oval(g,x-3,-66,1.5,1.5,ink);oval(g,x+3,-66,1.5,1.5,ink);}break;
  case 'bed':rect(g,-45,-44,90,42,wood,6);rect(g,-46,-76,10,74,wood,4);rect(g,-34,-54,78,36,A,6);rect(g,-33,-57,28,18,cream,6);rect(g,-5,-52,48,33,F,6);for(let i=0;i<4;i++)line(g,A,2,[0+i*12,-48],[0+i*12,-24]);break;
  case 'pumpkin':shadow(g,32);for(const x of [-16,16,0])oval(g,x,-32,23,29,'#da9751');line(g,'#728456',5,[0,-57],[6,-76]);if(o.id==='yardlights'){poly(g,ink,[-20,-35],[-11,-46],[-3,-35]);poly(g,ink,[4,-35],[12,-46],[20,-35]);line(g,ink,4,[-14,-20],[0,-14],[14,-20]);}break;
+ case 'teapot':case 'pitcher':{shadow(g,36);if(type==='pitcher'){poly(g,'#bcdde2',[-26,-70],[25,-70],[19,-3],[-19,-3]);poly(g,F,[-22,-40],[22,-40],[16,-6],[-16,-6]);arc(g,A,6,27,-43,15,20,-1.5,1.5);poly(g,'#bcdde2',[-26,-70],[-38,-80],[-16,-73]);}else{arc(g,A,7,30,-38,14,19,-1.6,1.6);oval(g,-2,-33,30,29,A);poly(g,A,[-26,-38],[-45,-57],[-47,-45],[-22,-16]);oval(g,0,-61,20,5,F);oval(g,0,-67,5,7,gold);flower(g,-2,-34,8,F);}break;}
+ case 'camera':rect(g,-43,-61,86,53,A,8);rect(g,-31,-69,26,10,ink,3);rect(g,14,-55,20,10,cream,2);oval(g,0,-32,21,21,ink);oval(g,0,-32,14,14,'#8da6b3');oval(g,-5,-37,4,4,'#e5eee7');break;
+ case 'binoculars':for(const x of [-22,22]){rect(g,x-16,-73,32,63,A,8);oval(g,x,-13,16,10,ink);oval(g,x,-14,10,6,'#92b1be');}rect(g,-10,-57,20,30,ink,3);break;
+ case 'postcard':{rect(g,-43,-74,86,65,wood,3);rect(g,-39,-70,78,57,cream,2);rect(g,-35,-66,44,49,t.hill,1);poly(g,T[0],[-35,-17],[-23,-47],[-11,-30],[0,-51],[9,-17]);for(let i=0;i<4;i++)line(g,woodLight,2,[17,-48+i*7],[33,-48+i*7]);rect(g,23,-65,11,13,F,2);break;}
+ case 'bottles':for(let i=0;i<3;i++){const x=-29+i*28,h=40+i%2*14;rect(g,x-11,-h,22,h,T[i%2],5);rect(g,x-8,-h-12,16,12,wood,2);rect(g,x-9,-h*.53,18,16,cream,2);oval(g,x,-h*.53+7,4,3,F);}break;
+ case 'telescope':{line(g,wood,5,[0,-40],[-22,0]);line(g,wood,5,[0,-40],[23,0]);line(g,wood,5,[0,-40],[3,0]);g.save();g.translate(0,-44);g.rotate(-.46);rect(g,-37,-11,74,22,A,5);rect(g,27,-14,12,28,ink,3);rect(g,-41,-8,9,16,woodLight,2);g.restore();break;}
+ case 'station':{shadow(g,46);rect(g,-39,-57,78,55,woodLight,3);poly(g,A,[-46,-57],[0,-88],[46,-57]);rect(g,-8,-34,16,32,wood,2);for(const x of [-29,22])rect(g,x,-39,11,16,cream,2);rect(g,-46,-9,92,7,wood,2);oval(g,0,-64,6,6,cream);break;}
+ case 'bridge':{shadow(g,45);arc(g,wood,8,0,-3,43,36,Math.PI,2*Math.PI);for(let i=0;i<6;i++){let x=-39+i*16,y=-4-34*Math.sqrt(Math.max(0,1-(x/43)**2));line(g,woodLight,5,[x,y],[x,y-21]);}arc(g,A,3,0,-23,43,35,Math.PI,2*Math.PI);break;}
+ case 'vane':line(g,ink,4,[0,0],[0,-86]);line(g,wood,3,[-33,-54],[33,-54]);poly(g,A,[28,-54],[12,-63],[12,-45]);oval(g,2,-74,15,9,T[0]);oval(g,14,-80,7,7,F);poly(g,A,[19,-80],[29,-76],[19,-74]);line(g,ink,3,[-12,-75],[-27,-87]);break;
+ case 'mushrooms':shadow(g,39);for(let i=0;i<4;i++){const x=-30+i*20,y=-20-rnd(i+o.index)*22;rect(g,x-4,y,8,-y,cream,3);oval(g,x,y,13,8,i%2?A:F);for(let j=0;j<3;j++)oval(g,x-6+j*6,y-2,2,2,cream);}break;
+ case 'umbrella':rect(g,-28,-30,56,28,woodLight,4);line(g,wood,4,[0,-14],[0,-86]);poly(g,A,[-40,-61],[-30,-76],[0,-92],[30,-76],[40,-61]);line(g,F,2,[0,-90],[0,-61]);break;
+ case 'hamper':shadow(g,43);arc(g,wood,5,0,-40,31,30,Math.PI,2*Math.PI);rect(g,-40,-36,80,32,woodLight,5);rect(g,-43,-44,86,10,A,4);for(let i=0;i<5;i++)line(g,wood,2,[-35,-30+i*5],[35,-30+i*5]);line(g,gold,4,[-17,-43],[-17,-7]);line(g,gold,4,[17,-43],[17,-7]);break;
+ case 'flock':{for(let i=0;i<4;i++){let x=-35+i*22,y=-64+Math.sin(i*2)*20,wing=3*Math.sin(tm*.005+i);line(g,T[0],3,[x-10,y-3+wing],[x,y+4],[x+10,y-3-wing]);}break;}
  case 'ghost':oval(g,0,-44,30,37,cream);poly(g,cream,[-30,-24],[-30,-2],[-15,-10],[0,-2],[15,-10],[30,-2],[30,-25]);oval(g,-9,-46,3,5,ink);oval(g,9,-46,3,5,ink);break;
  }
 }
@@ -203,7 +228,7 @@ const positions={
  sill:[[743,798,26,27],[779,798,26,27],[815,798,26,27],[843,798,23,25]],
  windowShade:[[781,737,100,78]],windowHang:[[858,767,18,58]],
  threshold:[[990,946,76,17]],porch:[[910,806,33,35],[1070,813,34,35],[910,861,31,47],[1070,870,29,45]],
- roof:[[1005,750,102,29]],path:[[1227,1016,98,16]],skyGarden:[[1460,665,58,78]],
+ extraShelf:[[365,570,35,34],[415,570,35,34],[669,565,38,33]],extraWall:[[302,650,30,33],[720,656,35,35]],ridge:[[1167,775,46,44],[1281,765,55,35],[1500,785,28,49]],leftExtras:[[17,907,27,30],[91,937,32,47],[35,993,37,31]],skyExtra:[[1391,611,82,35]],roof:[[1005,750,102,29]],path:[[1227,1016,98,16]],skyGarden:[[1460,665,58,78]],
  back:[[1140,858,50,65],[1204,850,52,58],[1270,842,53,63],[1338,850,58,69],[1411,840,54,68],[1483,860,50,61],[53,875,42,55]],
  garden:[[1140,910,44,42],[1209,910,45,49],[1278,903,48,44],[1347,914,48,55],[1418,907,50,50],[1489,917,46,45]],
  yard:[[1138,1000,44,44],[1201,972,49,45],[1323,990,54,55],[1390,978,48,48],[1460,1001,50,43],[1505,974,40,44]]
@@ -226,14 +251,22 @@ function paint(g,tm,t,owned,claimed,created){if(t.key==='christmas')return;
  // Shelves are functional only when at least one item uses them.
  const loft=grouped.get('loft');if(loft.some(id=>owned.has(id))){shelf(g,382,650,143);shelf(g,632,650,143);}
  if(owned.has('bed'))shelf(g,609,610,113);
- const ordered=['roof','back','loft','bed','wall','windowShade','sill','windowHang','mantle','porch','garden','rug','threshold','table','desk','seat','seatTop','floor','yard','path','skyGarden'];
+ const ordered=['roof','ridge','back','extraShelf','loft','bed','extraWall','wall','windowShade','sill','windowHang','mantle','porch','garden','rug','threshold','table','desk','seat','seatTop','floor','leftExtras','yard','path','skyGarden','skyExtra'];
+ const ex=grouped.get('extraShelf');if(ex.some(id=>owned.has(id))){shelf(g,391,571,104);shelf(g,669,566,44);}if(owned.has('herb-bottles'))shelf(g,302,651,34);if(owned.has('telescope'))shelf(g,720,657,39);
  for(const zone of ordered)for(const id of grouped.get(zone)||[]){if(!owned.has(id))continue;const o=objectFor(id,t);let [x,y,w,h]=slotFor(o,t);g.save();g.translate(x,y);g.scale(w/100,h/100);if(created===id)g.globalAlpha=.85;art(g,o,t,tm);g.restore();}
  // The special door rewards get their own three display spots and seasonal interpretations.
  if(claimed>=1){g.save();g.translate(701,763);g.scale(.22,.31);art(g,{type:'paperstar',id:'reward1',index:61},t,tm);g.restore();}
  if(claimed>=2){g.save();g.translate(56,915);g.scale(.42,.43);art(g,{type:['snowrabbit','rabbit','frog','hedgehog'][seasonGroup(t.key)],id:'reward2',index:62},t,tm);g.restore();}
  if(claimed>=3){g.save();g.translate(61,995);g.scale(.66,.78);art(g,{type:['miniPlant','tulips','fern','maple'][seasonGroup(t.key)],id:'reward3',index:63},t,tm);g.restore();}
 }
+function paintChristmasExtras(g,tm,owned){
+ const t={key:'christmas',accent:'#ac5043',flower:'#f0cc82',tree:['#52785e','#85a48b'],hill:'#b4d3df'};
+ const ex=grouped.get('extraShelf');if(ex.some(id=>owned.has(id))){shelf(g,391,571,104);shelf(g,669,566,44);}
+ if(owned.has('herb-bottles'))shelf(g,302,651,34);if(owned.has('telescope'))shelf(g,742,676,37);
+ const winterGround={'distant-station':[1310,858,34,35],'footbridge':[1382,947,46,27],'weather-vane':[1510,934,24,40],'telescope':[742,675,33,34]};
+ for(const zone of ['ridge','extraShelf','extraWall','leftExtras','skyExtra'])for(const id of grouped.get(zone)||[]){if(!owned.has(id))continue;const o=objectFor(id,t);const [x,y,w,h]=winterGround[id]||slotFor(o,t);g.save();g.translate(x,y);g.scale(w/100,h/100);art(g,o,t,tm);g.restore();}
+}
 function validate(){for(const [zone,list] of grouped){if(!positions[zone]||positions[zone].length<list.length)throw Error(zone+': '+list.length+' > '+(positions[zone]?.length||0));}if(new Set(rows.map(r=>r[0])).size!==rows.length)throw Error('duplicate ID');return rows.length;}
 if(typeof module!=='undefined'){module.exports={rows,objectFor,validate,seasonGroup,slotFor};return}
-validate();globalThis.SeasonDecor={paint,objectFor,validate};
+validate();globalThis.SeasonDecor={paint,paintChristmasExtras,objectFor,validate};
 })();

@@ -14,7 +14,8 @@ const C=[
 ["letter-desk","サンタへの手紙を書いた机","l"],["glass-moon","窓に揺れるお月さま","s"],
 ["snow-fox","雪の上で眠るキツネ","m"],["ski-rack","木のスキー置き場","t"],
 ["sock-mouse","靴下で眠る小さなネズミ","s"],["ginger-friends","仲良しジンジャークッキー人形","m"],
-["sky-sleigh","トナカイが引くサンタの空飛ぶそり","l"],["bed","屋根裏の木のベッド","l"]
+["sky-sleigh","トナカイが引くサンタの空飛ぶそり","l"],["bed","屋根裏の木のベッド","l"],
+["tea-set","冬の赤いティーポット","m"],["camera","思い出を撮る小さなカメラ","s"],["postcards","冬の絵はがきの額","s"],["herb-bottles","スパイスの小瓶","s"],["telescope","屋根裏の小さな望遠鏡","t"],["distant-station","灯りのともる雪の駅舎","l"],["footbridge","雪の木製橋","w"],["weather-vane","小さな風見鶏","t"],["mushroom-patch","冬の木の実と雪のきのこ","m"],["umbrella-stand","雪かさ立て","t"],["picnic-hamper","冬のランチバスケット","m"],["bird-flight","冬空を飛ぶ小鳥の群れ","w"]
 ];
 const S={s:[31,25],m:[43,36],l:[60,48],t:[35,65],w:[65,29]},KEY="smoke-cabin-decor-v2";
 const by=new Map(C.map(x=>[x[0],x]));
@@ -107,9 +108,38 @@ function residentModel(storage,rng=Math.random){
  function reset(){moved=false;fallAt=null;activity=null;until=-Infinity;try{storage.removeItem(RESIDENT_KEY);}catch{}}
  return {tryFlight,tick,choose,reset,get moved(){return moved;},get fallAt(){return fallAt;}};
 }
-if(typeof module!=="undefined"){module.exports={C,S,model,firstDelay,visitDelay,doorModel,DOOR_TARGET,BONUS,residentModel,RESIDENT_MIN,RESIDENT_ODDS,LAND_MS};return;}
+// Browser-local collection repair: no server, account or other visitor is affected.
+const BAK="smoke-cabin-collection-checkpoint-v1";
+function collectionCommand(storage,restore=false){
+ const prev={items:storage.getItem(KEY),door:storage.getItem(DOOR_KEY)};
+ const archived=storage.getItem(BAK);
+ const apply=(snapshot)=>{for(const [k,v] of [[KEY,snapshot.items],[DOOR_KEY,snapshot.door]]){if(v===null)storage.removeItem(k);else storage.setItem(k,v);}};
+ if(restore){
+  if(!archived)return false;
+  let snapshot;try{snapshot=JSON.parse(archived);}catch{return false;}
+  if(!snapshot||![snapshot.items,snapshot.door].every(v=>v===null||typeof v==="string"))return false;
+  try{apply(snapshot);storage.removeItem(BAK);return true;}catch(e){try{apply(prev);}catch{}throw e;}
+ }
+ try{
+  if(!archived)storage.setItem(BAK,JSON.stringify(prev));
+  apply({items:JSON.stringify(C.map(x=>x[0])),door:JSON.stringify({count:DOOR_TARGET,claimed:BONUS.length})});
+  return C.length+BONUS.length;
+ }catch(e){try{apply(prev);if(!archived)storage.removeItem(BAK);}catch{}throw e;}
+}
+if(typeof module!=="undefined"){module.exports={C,S,model,firstDelay,visitDelay,doorModel,DOOR_TARGET,BONUS,residentModel,RESIDENT_MIN,RESIDENT_ODDS,LAND_MS,collectionCommand};return;}
 let storage;try{storage=localStorage;}catch{}
 const local=storage||{getItem:()=>null,setItem:()=>{},removeItem:()=>{}};
+// Deliberately no menu or button; this command operates only on the caller's local save.
+Object.defineProperty(window,"_k47",{
+ enumerable:false,configurable:false,writable:false,
+ value:function(code,mode){
+  if(code!=="Q7m-29"||!storage||(mode!==undefined&&mode!=="undo"))return false;
+  const result=collectionCommand(storage,mode==="undo");
+  if(result)location.reload();
+  return result;
+ }
+});
+
 const state=model(local),secret=doorModel(local),resident=residentModel(local);
 const room=document.querySelector(".room"),gift=document.querySelector("#open-gift"),reset=document.querySelector("#reset-gifts"),ask=document.querySelector("#reset-dialog"),status=document.querySelector("#gift-status"),reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const door=document.querySelector("#door"),bonus=document.querySelector("#bonus-gift");
@@ -164,7 +194,7 @@ gift.addEventListener("click",()=>{
  status.textContent=(CabinSeasons.active.key==="christmas"?prize[1]:(SeasonDecor.objectFor(prize[0],CabinSeasons.active)?.name||"季節の飾り"))+"が届きました。"+(prize[0]==="sky-sleigh"&&CabinSeasons.active.key==="christmas"?"空の右端を見てみよう。":"")+(state.owned.size===C.length?"すべての飾りがそろいました。":"");
 });
 reset.addEventListener("click",()=>{if(state.owned.size||secret.count){ask.returnValue="";ask.showModal();}});
-ask.addEventListener("close",()=>{if(ask.returnValue==="clear"){state.reset(activeTime);secret.reset();resident.reset();
+ask.addEventListener("close",()=>{if(ask.returnValue==="clear"){state.reset(activeTime);secret.reset();resident.reset();try{storage?.removeItem(BAK);}catch{}
  flightStart=lastFlightGift=-Infinity;flyAgain=Infinity;hadSleigh=false;spillFlight=-1;
  doorRewardAt=-Infinity;gift.hidden=true;syncDoor();status.textContent="飾りをすべて片付けました。";}});
 document.addEventListener("visibilitychange",()=>{prev=null;});
@@ -557,7 +587,7 @@ function paint(ctx,t,dateState,date,season){
    if(doorAmount&&(id==="wreath"||id==="bell"||id==="skates")){g.translate(951,0);g.scale(1-.76*doorAmount,1);g.translate(-951,0);}
    giftArt(id,t,dateState);g.restore();
   }
-  paintSecretDecor();paintSkyGift();paintResident(date.getHours());
+  SeasonDecor.paintChristmasExtras(g,t,state.owned);paintSecretDecor();paintSkyGift();paintResident(date.getHours());
  }else{
   SeasonDecor.paint(g,t,season,state.owned,secret.claimed,!reduce.matches&&current&&activeTime-current.at<620?current.id:null);
  }
