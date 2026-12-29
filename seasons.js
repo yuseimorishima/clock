@@ -10,7 +10,7 @@ const themes={
  may:{label:'新緑と花の家',roof:'#799878',land:['#a6c695','#d7e7b6','#8db486'],hill:'#9bbd91',tree:['#4c8055','#99c777'],wall:'#f0e8bd',accent:'#719560',flower:'#f8d478',weather:'petal',prop:'flower'},
  jun:{label:'紫陽花と雨の午後',roof:'#677f8d',land:['#8fb6a4','#c4d6c3','#739b89'],hill:'#92b8b2',tree:['#507d73','#83afa0'],wall:'#e6e6d5',accent:'#7184b7',flower:'#a5a5d9',weather:'rain',prop:'hydrangea'},
  jul:{label:'七夕の緑の庭',roof:'#477a7b',land:['#a7c896','#e0e4b5','#83ae86'],hill:'#92bbaa',tree:['#397b65','#83b878'],wall:'#e2edcd',accent:'#457d83',flower:'#a4d6c7',weather:'firefly',prop:'tanabata'},
- aug:{label:'ひまわりの夏休み',roof:'#7597af',land:['#b6cf83','#ede6a6','#92ba72'],hill:'#9cbd9f',tree:['#508653','#88bd63'],wall:'#fcf0cf',accent:'#c59644',flower:'#ffcb46',weather:'firefly',prop:'sunflower'},
+ aug:{label:'ひまわりの夏休み',roof:'#7597af',land:['#b6cf83','#ede6a6','#dbc894'],hill:'#9cbd9f',tree:['#508653','#88bd63'],wall:'#fcf0cf',accent:'#c59644',flower:'#ffcb46',weather:'firefly',prop:'sunflower'},
  sep:{label:'お月見の庭',roof:'#9c896d',land:['#c3c18c','#eee0b3','#abaa79'],hill:'#aeb58d',tree:['#81854f','#c4b56a'],wall:'#fae6c6',accent:'#937caa',flower:'#e4ca93',weather:'leaf',prop:'moon'},
  oct:{label:'かぼちゃの秋',roof:'#9d6958',land:['#cbb383','#f1d9a4','#bda06f'],hill:'#c8a87a',tree:['#aa6b42','#e9ac65'],wall:'#f4dcaa',accent:'#b66b38',flower:'#e79848',weather:'leaf',prop:'pumpkin'},
  nov:{label:'紅葉と木の実',roof:'#815b48',land:['#c0ad90','#ead0a9','#ad9475'],hill:'#bf9d85',tree:['#9b5141','#d69a53'],wall:'#edd4a7',accent:'#a56349',flower:'#c88450',weather:'leaf',prop:'autumn'},
@@ -42,7 +42,35 @@ function tree(g,x,y,h,t,seed,conifer=false){
  g.restore();
 }
 const cabinMask='M435 348L430 339V323Q431 301 452 299L541 300Q560 303 561 322L564 340L555 340L555 387Q575 396 601 413L921 676Q946 697 963 704L1099 738Q1128 743 1125 762L1106 782L1093 771V923L1105 927L1105 945L1092 960L897 963Q878 975 850 976L470 980L286 971L112 962L111 948L122 944V737L110 745L96 723Q80 721 85 701Q90 680 130 649L465 405L438 426Z';
-const roofMask='M85 712 Q80 691 110 664 L480 398 Q518 362 542 379 L922 683 Q946 699 978 711 L1106 736 Q1128 744 1124 760 L1108 764 L941 701 Q930 710 915 694 L541 419 Q524 400 509 418 L107 720 Q89 730 85 712 Z';
+// Use the original illustrated timber, stone and roof edges; edit only the actual
+// snow pixels in the original illustration. No flat colored polygon over the beams.
+const houseLayers=new Map();
+function originalHouse(t,winter){
+ const key=winter?'winter':t.key;if(houseLayers.has(key))return houseLayers.get(key);
+ const c=document.createElement('canvas');c.width=W;c.height=H;
+ const h=c.getContext('2d',{willReadFrequently:true});h.save();h.clip(new Path2D(cabinMask));h.drawImage(img,0,0,W,H);h.restore();
+ const image=h.getImageData(0,0,W,H),d=image.data;
+ const palette=['mar','apr','may'].includes(t.key)?[174,119,77]:['jun','jul','aug'].includes(t.key)?[151,113,83]:[164,105,67];
+ for(let y=290;y<980;y++)for(let x=78;x<1129;x++){
+  const i=(y*W+x)*4;if(!d[i+3])continue;let r=d[i],gg=d[i+1],b=d[i+2];
+  const window=x>720&&x<845&&y>684&&y<802;
+  // The original picture's sky has blue edges at the silhouette. Do not bring those along.
+  if(!window&&b>203&&b>gg+10&&gg>r+14){d[i+3]=0;continue;}
+  if(winter)continue;
+  if(y<322&&x>427&&x<568){d[i+3]=0;continue;} // remove snow including its antialiasing
+  const snow=r>224&&gg>215&&b>203&&r-b<47&&r>=gg-5;
+  if(!snow)continue;
+  if(y>929){d[i+3]=0;continue;} // exposed earth instead of white snow on the threshold
+  if(y>795)continue;
+  // Follow the roof's original curved slope with subtle staggered individual shingle joints.
+  const roofY=x<525?679-(x-110)*.72:x<924?381+(x-525)*.766:686+(x-924)*.31;
+  let depth=y-roofY,row=Math.floor(depth/14),along=x+(row%2?22:0);
+  const across=((depth%14)+14)%14,join=((along%43)+43)%43;
+  const shading=(r+gg+b-722)*.22 + (across<1.4?-12:across<3?8:0) + (join<1.3?-8:0)+Math.sin(x*.23+y*.11)*1.9;
+  d[i]=Math.min(255,palette[0]+shading);d[i+1]=Math.min(255,palette[1]+shading);d[i+2]=Math.min(255,palette[2]+shading);
+ }
+ h.putImageData(image,0,0);houseLayers.set(key,c);return c;
+}
 function landscape(t){
  const g=ctx;g.clearRect(0,0,W,H);const enhanced=globalThis.SeasonArchitecture; if(enhanced?.profiles[t.key]){enhanced.paintTerrain(g,t);}else{g.fillStyle='#b3dbf8';g.fillRect(0,0,W,H);
  // Distant rolling hills, a layered grove, and a natural foreground. Leave the clock area empty.
@@ -58,38 +86,19 @@ function landscape(t){
  for(let i=0;i<43;i++){const x=rand(i+53)*W,y=914+rand(i+110)*103;if(x>100&&x<1110)continue;const s=2+rand(i+80)*5;if(!winter){line(g,t.tree[0],1.5,[x,y],[x-2,y-s*2]);if(i%2===0)flower(g,x-2,y-s*2,s,t.flower)}else{line(g,'#b8a58e',2,[x,y],[x-4,y-s*3]);}}
  }
  const winter=t.weather==='snow';
- // Preserve the raster house itself, then fit coordinated new materials to it.
- g.save();g.clip(new Path2D(cabinMask));g.drawImage(img,0,0,W,H);g.restore();
- if(!winter){
-  path(g,roofMask,t.roof,'#79593e',2);
-  g.save();g.clip(new Path2D(roofMask));for(let i=0;i<17;i++)line(g,'#ffffff28',2,[10,380+i*24],[1150,380+i*24]);g.restore();
-  rect(g,434,300,126,24,8,t.roof);rect(g,431,321,132,18,5,'#795640');
- }else{path(g,'M101 719L524 408L927 703L1107 764L1105 782L923 721L524 441L111 745Z',t.roof,'#60564b',1)}
- // Wallpaper tint inside the open walls, excluding stone hearth, beams and door.
- g.save();g.globalAlpha=.12;path(g,'M177 711L519 448L881 707V914H691V694H557L557 556H472V694H306V914H177Z',t.wall);g.restore();
+ // The original house, with intact stonework, wood, shape and fireplace.
+ g.drawImage(originalHouse(t,winter),0,0,W,H);
  // The view through the existing window tracks the seasons too.
  for(const [x,y,w,h] of [[732,696,45,44],[786,696,45,44],[732,751,45,40],[786,751,45,40]]){
   g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.fillStyle='#b3dbf8';g.fillRect(x,y,w,h);path(g,`M${x} ${y+h-13}Q${x+w/2} ${y+h-32} ${x+w} ${y+h-9}V${y+h}H${x}Z`,t.land[0]);g.restore();
  }
- rect(g,715,796,135,8,4,t.roof);
- if(!winter){
-   // Repaint snow at the base of the cutaway while leaving the wooden threshold intact.
-   path(g,'M111 963L290 971L470 979L850 975L897 963L1092 960L1094 964L894 969L850 981L470 985L290 977L111 969Z',t.land[2]);
-   path(g,'M877 964Q889 935 902 932Q927 927 943 943L946 961L943 963Z',t.land[0]);
-   if(t.prop==='hydrangea'||t.prop==='tanabata'||t.prop==='sunflower'){
-      // A summer awning shades the window instead of the winter scarf and shutters.
-      path(g,'M714 680H851L865 703H700Z',t.accent);
-      for(let i=0;i<6;i++)path(g,`M${714+i*23} 680h10l3 23h-11Z`,'#f4e2b5');
-      rect(g,700,700,165,6,3,t.accent);
-   }else{
-      // Exterior-looking painted shutters on both sides, below the timber frame.
-      for(const x of [704,840]){rect(g,x,707,11,77,3,t.accent);for(let i=0;i<6;i++)line(g,'#f4e2b580',1,[x+2,715+i*11],[x+9,715+i*11]);}
-   }
+ // Keep the original timber window frame and roof beams, not painted outlines.
+ if(!winter&&['hydrangea','tanabata','sunflower'].includes(t.prop)){
+  const cloth=t.prop==='hydrangea'?'#8095a0':t.prop==='tanabata'?'#849b7b':'#cfb274';
+  path(g,'M724 676H842L850 693H716Z',cloth,'#9b7650',1);
+  for(let i=0;i<5;i++)path(g,`M${726+i*23} 677h9l-1 15h-10Z`,'#f4e6ca');
+  rect(g,716,692,134,4,2,'#9e7854');
  }
-
- // Two substantial accents change the house itself, not only the palette.
- path(g,'M184 707L524 461L874 706',null,t.accent,4);
- rect(g,187,905,103,7,3,t.accent);
  // Seasonal fixed ornaments are kept outside existing gift positions and the door hitbox.
  if(enhanced?.profiles[t.key])enhanced.paintFeatures(g,t);else seasonalGarden(g,t);
 }
