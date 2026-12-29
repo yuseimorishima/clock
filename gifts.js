@@ -215,7 +215,7 @@ function tick(now){
  if(room.dataset.gifts!==String(state.owned.size))room.dataset.gifts=String(state.owned.size);
  secret.tick(activeTime);syncDoor();
  if(resident.tick(activeTime))status.textContent="そりから落ちたサンタが、家の中で暮らし始めました。";
- return {...phase, resident:resident.moved, falling:resident.fallAt!==null};
+ return {...phase, activeTime, resident:resident.moved, falling:resident.fallAt!==null};
 }
 gift.addEventListener("click",()=>{
  const prize=state.open(activeTime);if(!prize)return;
@@ -223,7 +223,7 @@ gift.addEventListener("click",()=>{
  status.textContent=(CabinSeasons.active.key==="christmas"?prize[1]:(SeasonDecor.objectFor(prize[0],CabinSeasons.active)?.name||"季節の飾り"))+"が届きました。"+(prize[0]==="sky-sleigh"&&CabinSeasons.active.key==="christmas"?"空の右端を見てみよう。":"")+(state.owned.size===C.length?"すべての飾りがそろいました。":"");
 });
 reset.addEventListener("click",()=>{if(state.owned.size||secret.count){ask.returnValue="";ask.showModal();}});
-ask.addEventListener("close",()=>{if(ask.returnValue==="clear"){state.reset(activeTime);secret.reset();resident.reset();try{storage?.removeItem(BAK);}catch{}
+ask.addEventListener("close",()=>{if(ask.returnValue==="clear"){state.reset(activeTime);secret.reset();resident.reset();globalThis.CabinSeasonResidents?.reset();try{storage?.removeItem(BAK);}catch{}
  flightStart=lastFlightGift=-Infinity;flyAgain=Infinity;hadSleigh=false;spillFlight=-1;
  doorRewardAt=-Infinity;gift.hidden=true;syncDoor();status.textContent="飾りをすべて片付けました。";}});
 document.addEventListener("visibilitychange",()=>{prev=null;});
@@ -622,5 +622,5 @@ function paint(ctx,t,dateState,date,season){
  }
  if(!reduce.matches&&current&&activeTime-current.at<900){const u=(activeTime-current.at)/900;g.save();g.globalAlpha=1-u;const x=1070,y=929;for(let i=0;i<6;i++)star(x+Math.cos(i)*u*62,y-16+Math.sin(i)*u*32,3+4*(1-u),cream);g.restore();}
 }
-globalThis.CabinGifts={tick,paint};
+globalThis.CabinGifts={tick,paint,getOwned:()=>state.owned};
 })();

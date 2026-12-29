@@ -271,6 +271,7 @@ function paint(now){
  scene.dataset.santa=festivities.visit;
  CabinGifts.paint(g,t,holiday,date,season);
  warmScene(t,festivities,now,season);
+ CabinSeasonResidents.paint(g,festivities.activeTime,season,festivities,CabinGifts.getOwned(),date.getHours());
  const flows=[];
  for(let i=WISPS-1;i>=0;i--)flows.push([hearthWisp(t,i),i+233]);
  if(age<GONE)for(let i=0;i<points.length;i++){
