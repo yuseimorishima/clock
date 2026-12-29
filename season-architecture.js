@@ -189,5 +189,5 @@ function features(g,t,p){const s=p.terrain;
 }
 function draw(g,t,img){const p=profiles[t.key];if(!p)return false;g.clearRect(0,0,1536,1024);terrain(g,t,p);walls(g,t,p,img);features(g,t,p);return true;}
 if(typeof module!=='undefined'){module.exports={profiles,roofs};return;}
-globalThis.SeasonArchitecture={draw,profiles};
+globalThis.SeasonArchitecture={draw,profiles,paintTerrain:(g,t)=>terrain(g,t,profiles[t.key]),paintFeatures:(g,t)=>features(g,t,profiles[t.key])};
 })();

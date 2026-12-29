@@ -44,7 +44,7 @@ function tree(g,x,y,h,t,seed,conifer=false){
 const cabinMask='M435 348L430 339V323Q431 301 452 299L541 300Q560 303 561 322L564 340L555 340L555 387Q575 396 601 413L921 676Q946 697 963 704L1099 738Q1128 743 1125 762L1106 782L1093 771V923L1105 927L1105 945L1092 960L897 963Q878 975 850 976L470 980L286 971L112 962L111 948L122 944V737L110 745L96 723Q80 721 85 701Q90 680 130 649L465 405L438 426Z';
 const roofMask='M85 712 Q80 691 110 664 L480 398 Q518 362 542 379 L922 683 Q946 699 978 711 L1106 736 Q1128 744 1124 760 L1108 764 L941 701 Q930 710 915 694 L541 419 Q524 400 509 418 L107 720 Q89 730 85 712 Z';
 function landscape(t){
- const g=ctx;g.clearRect(0,0,W,H);g.fillStyle='#b3dbf8';g.fillRect(0,0,W,H);
+ const g=ctx;g.clearRect(0,0,W,H);const enhanced=globalThis.SeasonArchitecture; if(enhanced?.profiles[t.key]){enhanced.paintTerrain(g,t);}else{g.fillStyle='#b3dbf8';g.fillRect(0,0,W,H);
  // Distant rolling hills, a layered grove, and a natural foreground. Leave the clock area empty.
  path(g,'M0 731 Q165 678 343 744 Q530 812 728 744 Q904 690 1070 759 Q1250 678 1536 735 L1536 1024H0Z',t.hill);
  path(g,'M0 854 Q240 779 480 835 Q688 884 905 820 Q1090 792 1250 847 Q1395 791 1536 815 V1024H0Z',t.land[0]);
@@ -56,6 +56,8 @@ function landscape(t){
  // Curving path to the original entrance.
  path(g,'M959 942 Q1005 956 1132 973 Q1256 991 1414 1024H1229 Q1110 991 999 965 L936 949Z',winter?'#e9dfd1':'#d9c3a0');
  for(let i=0;i<43;i++){const x=rand(i+53)*W,y=914+rand(i+110)*103;if(x>100&&x<1110)continue;const s=2+rand(i+80)*5;if(!winter){line(g,t.tree[0],1.5,[x,y],[x-2,y-s*2]);if(i%2===0)flower(g,x-2,y-s*2,s,t.flower)}else{line(g,'#b8a58e',2,[x,y],[x-4,y-s*3]);}}
+ }
+ const winter=t.weather==='snow';
  // Preserve the raster house itself, then fit coordinated new materials to it.
  g.save();g.clip(new Path2D(cabinMask));g.drawImage(img,0,0,W,H);g.restore();
  if(!winter){
@@ -64,7 +66,7 @@ function landscape(t){
   rect(g,434,300,126,24,8,t.roof);rect(g,431,321,132,18,5,'#795640');
  }else{path(g,'M101 719L524 408L927 703L1107 764L1105 782L923 721L524 441L111 745Z',t.roof,'#60564b',1)}
  // Wallpaper tint inside the open walls, excluding stone hearth, beams and door.
- g.save();g.globalAlpha=.33;path(g,'M177 711L519 448L881 707V914H691V694H557L557 556H472V694H306V914H177Z',t.wall);g.restore();
+ g.save();g.globalAlpha=.12;path(g,'M177 711L519 448L881 707V914H691V694H557L557 556H472V694H306V914H177Z',t.wall);g.restore();
  // The view through the existing window tracks the seasons too.
  for(const [x,y,w,h] of [[732,696,45,44],[786,696,45,44],[732,751,45,40],[786,751,45,40]]){
   g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.fillStyle='#b3dbf8';g.fillRect(x,y,w,h);path(g,`M${x} ${y+h-13}Q${x+w/2} ${y+h-32} ${x+w} ${y+h-9}V${y+h}H${x}Z`,t.land[0]);g.restore();
@@ -89,7 +91,7 @@ function landscape(t){
  path(g,'M184 707L524 461L874 706',null,t.accent,4);
  rect(g,187,905,103,7,3,t.accent);
  // Seasonal fixed ornaments are kept outside existing gift positions and the door hitbox.
- seasonalGarden(g,t);
+ if(enhanced?.profiles[t.key])enhanced.paintFeatures(g,t);else seasonalGarden(g,t);
 }
 function planter(g,x,y,t,scale=1){g.save();g.translate(x,y);g.scale(scale,scale);oval(g,0,0,45,8,'#534a3b30');path(g,'M-35 -21H35L27 0H-27Z','#b78357');rect(g,-38,-25,76,9,4,'#d6a16c');for(let i=0;i<7;i++){const xx=-27+i*9,yy=-29-rand(i+19)*22;line(g,t.tree[0],2,[xx,-22],[xx,yy]);flower(g,xx,yy,6,t.flower)}g.restore()}
 function bamboo(g,x,y,t,scale=1){g.save();g.translate(x,y);g.scale(scale,scale);
@@ -141,7 +143,7 @@ function switchTo(date){
  if(current?.key===next.key&&ready){current=next;room.dataset.seasonMode=choice;return current;}
  current=next;room.dataset.season=next.key;room.dataset.seasonMode=choice;layer.dataset.season=next.key;
  layer.hidden=next.key==='christmas';
- if(next.key==='christmas'){ctx.clearRect(0,0,W,H)}else if(!globalThis.SeasonArchitecture?.draw(ctx,next,img))landscape(next);
+ if(next.key==='christmas'){ctx.clearRect(0,0,W,H)}else landscape(next);
  room.style.setProperty('--season-ground',next.land?.[2]||'#f6f0ea');
  img.alt=next.label+'。煙突の煙で時刻が分かる家。';
  ready=true;return current;

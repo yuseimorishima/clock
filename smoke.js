@@ -241,19 +241,15 @@ function paintHearth(t,night){
 }
 function warmScene(t,e,now,season){
  const bunny=now<25300?-1:(now-25300)%37500;
- if(!reduce.matches&&bunny>=0&&bunny<5700&&e.visit==="away")rabbit(bunny/5700);
- if(!reduce.matches&&e.visit!=="away"&&(!e.falling||season.key!=="christmas")){if(season.key!=="christmas")seasonCourier(e,season);else if(e.resident)deliveryDeer(e);else santa(e);}
-}
-function seasonCourier(e,season){
- const bob=e.walk?Math.abs(Math.sin(e.step*.014))*5:0;
- oval(e.x,e.y,22,5,"#5e725344");g.save();g.translate(e.x,e.y-bob);
- if(e.visit!=="leaving")g.scale(-1,1);
- oval(-10,-14,10,9,"#ede6d9");oval(1,-23,16,22,"#c6b69f");oval(7,-38,14,13,"#e7dbcb");
- oval(4,-54,5,17,"#e7dbcb",-.2);oval(14,-53,4,16,"#d4c0a9",.15);
- oval(4,-54,2,11,"#bc958d",-.2);oval(14,-53,1.7,10,"#bc958d",.15);
- oval(15,-39,2,2,"#5e483b");oval(20,-35,2,2,"#bb8b77");
- box(-13,-31,27,7,3,season.accent);box(-10,-29,8,16,2,season.accent);
- box(11,-25,22,19,3,season.flower);box(20,-25,4,19,1,"#b17e49");g.restore();
+ if(!reduce.matches&&season.key==="christmas"&&bunny>=0&&bunny<5700&&e.visit==="away")rabbit(bunny/5700);
+ if(season.key!=="christmas"){
+   if(e.visit==="away"){CabinCouriers.draw(g,e,season);if(!reduce.matches)CabinCouriers.background(g,now,season);}
+   else if(!reduce.matches){const c=CabinCouriers.draw(g,e,season);if(c){scene.dataset.courier=c.id;scene.dataset.deliveryMode=c.mode;}}
+   if(e.visit==="away"){delete scene.dataset.courier;delete scene.dataset.deliveryMode;}
+ }else{
+   delete scene.dataset.courier;delete scene.dataset.deliveryMode;
+   if(!reduce.matches&&e.visit!=="away"&&!e.falling){if(e.resident)deliveryDeer(e);else santa(e);}
+ }
 }
 let last=-1000, lastCycle=-1, digits="",points=[];
 function paint(now){
