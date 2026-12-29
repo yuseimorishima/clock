@@ -126,7 +126,26 @@ function collectionCommand(storage,restore=false){
   return C.length+BONUS.length;
  }catch(e){try{apply(prev);if(!archived)storage.removeItem(BAK);}catch{}throw e;}
 }
-if(typeof module!=="undefined"){module.exports={C,S,model,firstDelay,visitDelay,doorModel,DOOR_TARGET,BONUS,residentModel,RESIDENT_MIN,RESIDENT_ODDS,LAND_MS,collectionCommand};return;}
+function sceneZone(x,y){
+ if(x>=421&&x<=574&&y>=290&&y<=353)return "a";
+ if(x>=302&&x<=692&&y>=688&&y<=730)return "b";
+ return null;
+}
+function sceneGesture(){
+ let first=null,count=0,second=0,began=0,last=0;
+ const reset=()=>{first=null;count=0;second=0;began=0;last=0;};
+ return (zone,now)=>{
+  if(!zone){reset();return null;}
+  if(first&&(now-last>4300||now-began>20000||now<last))reset();
+  if(!first){first=zone;count=1;began=last=now;return null;}
+  last=now;
+  if(count<7){if(zone===first){count++;return null;}reset();first=zone;count=1;began=last=now;return null;}
+  if(zone===first){if(second){reset();first=zone;count=1;began=last=now;}return null;}
+  if(++second!==3)return null;
+  const action=first==="a"?"grant":"undo";reset();return action;
+ };
+}
+if(typeof module!=="undefined"){module.exports={C,S,model,firstDelay,visitDelay,doorModel,DOOR_TARGET,BONUS,residentModel,RESIDENT_MIN,RESIDENT_ODDS,LAND_MS,collectionCommand,sceneZone,sceneGesture};return;}
 let storage;try{storage=localStorage;}catch{}
 const local=storage||{getItem:()=>null,setItem:()=>{},removeItem:()=>{}};
 // Deliberately no menu or button; this command operates only on the caller's local save.
@@ -143,6 +162,16 @@ Object.defineProperty(window,"_k47",{
 const state=model(local),secret=doorModel(local),resident=residentModel(local);
 const room=document.querySelector(".room"),gift=document.querySelector("#open-gift"),reset=document.querySelector("#reset-gifts"),ask=document.querySelector("#reset-dialog"),status=document.querySelector("#gift-status"),reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const door=document.querySelector("#door"),bonus=document.querySelector("#bonus-gift");
+const sceneSequence=sceneGesture();
+room.addEventListener("click",event=>{
+ if(!storage||event.button!==0||event.target.closest("button,dialog,select,a")){sceneSequence(null,performance.now());return;}
+ const bounds=room.getBoundingClientRect();
+ if(!bounds.width||!bounds.height)return;
+ const hit=sceneZone((event.clientX-bounds.left)/bounds.width*1536,(event.clientY-bounds.top)/bounds.height*1024);
+ const action=sceneSequence(hit,performance.now());
+ if(action){const result=collectionCommand(storage,action==="undo");if(result)location.reload();}
+});
+
 bonus.append(gift.querySelector("svg").cloneNode(true));
 let activeTime=0,prev=null,phase,doorRewardAt=-Infinity;
 function syncDoor(){
