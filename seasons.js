@@ -2,7 +2,7 @@
 'use strict';
 // The house's geometry, chimney and clickable door stay fixed. All scenery is drawn separately.
 const themes={
- yearend:{label:'年越しの雪景色',roof:'#637783',land:['#e0e6e7','#f7f1e8','#c4d2dc'],hill:'#a5bbcb',tree:['#647c80','#8eaaa7'],wall:'#f7e2bf',accent:'#b68f5d',flower:'#dfc18b',weather:'snow',prop:'newyear'},
+ yearend:{label:'年越しの雪景色',roof:'#637783',land:['#e0e6e7','#f7f1e8','#c4d2dc'],hill:'#a5bbcb',tree:['#647c80','#8eaaa7'],wall:'#f7e2bf',accent:'#b05b49',flower:'#e2bd7e',weather:'snow',prop:'newyear'},
  jan:{label:'お正月の小さな家',roof:'#746d60',land:['#d6e2e2','#f6efe5','#c3d6dc'],hill:'#9db4bf',tree:['#456b64','#7b9385'],wall:'#fae5bb',accent:'#b34836',flower:'#e9c172',weather:'snow',prop:'newyear'},
  feb:{label:'冬の静かな森',roof:'#6e8298',land:['#d2dfe7','#eaf1ef','#bdcddd'],hill:'#a0b7cb',tree:['#557581','#809a9c'],wall:'#efdfd0',accent:'#aa727d',flower:'#d3a6b0',weather:'snow',prop:'winter'},
  mar:{label:'梅の咲く早春',roof:'#a77c65',land:['#c5cdad','#e3e4c6','#b3c29a'],hill:'#b9c4a5',tree:['#92716e','#d8a49f'],wall:'#f7e1be',accent:'#b66d7f',flower:'#e6afbe',weather:'petal',prop:'plum'},
@@ -141,7 +141,7 @@ function switchTo(date){
  if(current?.key===next.key&&ready){current=next;room.dataset.seasonMode=choice;return current;}
  current=next;room.dataset.season=next.key;room.dataset.seasonMode=choice;layer.dataset.season=next.key;
  layer.hidden=next.key==='christmas';
- if(next.key==='christmas'){ctx.clearRect(0,0,W,H)}else landscape(next);
+ if(next.key==='christmas'){ctx.clearRect(0,0,W,H)}else if(!globalThis.SeasonArchitecture?.draw(ctx,next,img))landscape(next);
  room.style.setProperty('--season-ground',next.land?.[2]||'#f6f0ea');
  img.alt=next.label+'。煙突の煙で時刻が分かる家。';
  ready=true;return current;

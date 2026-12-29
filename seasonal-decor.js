@@ -93,9 +93,54 @@ const monthly={
  oct:{cookies:"かぼちゃパイ:plate",snowman:"かぼちゃの置物:pumpkin",["ginger-friends"]:"小さなおばけの置物:ghost",yardlights:"かぼちゃ灯:pumpkin",mug:"かぼちゃラテ:cup"},
  nov:{cookies:"焼き栗:plate",snowman:"木の実の籠:basket",["glass-moon"]:"紅葉のガラス瓶:globe",mug:"ほうじ茶:cup"}
 };
+// Each monthly room has its own meaningful collection, rather than just a quarterly palette.
+const monthObjects={
+yearend:[
+"大掃除の箒:broom","年越しの手ぬぐい:cloth","こたつ: kotatsu","雪夜の行灯:andon","藍染の敷物:tatami","歳末の薪束:logs","紙の雪結晶:paperstar","雪かき長靴:boots","格子の障子:shoji","野鳥の餌台:feeder","今年の思い出ノート:books","竹の垣根:rail","お掃除のはたき:broom","玄関のすのこ:deck","年越しそば:soba","薪運びのそり:sled","掃除道具箱:toolbox","みかんのお皿:fruit","門灯の行灯:andon","しめ縄:shimenawa","年越しのオルゴール:musicbox","干菓子の重箱:osechi","年越しの小さな鉄道:miniTrain","こたつ掛け:quilt","除夜の鐘:bell","福招きの猫:cat","年賀状の郵便箱:mail","松の盆栽:miniPlant","歳末の木の門:arch","雪うさぎ:snowrabbit"],
+jan:[
+"松竹梅の寄せ植え:kadomatsu","獅子舞の飾り:lion","座椅子:zaisu","正月提灯:paperlamp","畳の敷物:tatami","雪の鏡餅:kagamimochi","紅白の折り紙:flags","足袋:boots","障子窓:shoji","小鳥の初詣の鳥居:torii","百人一首:cards","竹垣:rail","羽子板:hagoita","玄関の竹すのこ:deck","甘酒の湯呑み:cup","凧の道具箱:kite","七福神の小箱:osechi","おせちの重箱:osechi","石灯籠:andon","水引のお飾り:shimenawa","こまの玩具:top","お雑煮椀:soba","初日の出の小鉄道:miniTrain","座布団:quilt","福鈴:bell","だるま:daruma","年賀状ポスト:mail","福寿草:miniPlant","鳥居:torii","白い招き猫:cat"],
+feb:[
+"毛糸のバスケット:knit","氷の結晶額:embroidery","暖かなアームチェア:armchair","氷のキャンドル:glasslamp","厚い羊毛ラグ:quilt","雪のペンギン:penguin","毛糸のつらら:mittens","スノーブーツ:boots","厚手のカーテン:drape","野鳥の巣箱:birdhouse","冬の星座図鑑:books","雪山の丸太柵:rail","手編みのミトン:mittens","毛織り玄関マット:mat","ホットチョコレート:cup","スノーシュー:sled","暖炉用の薪:logs","ハートチョコ:chocolate","氷のランタン:glasslamp","雪結晶:paperstar","雪山オルゴール:musicbox","クッキー缶:plate","雪国の登山列車:miniTrain","分厚い毛布:quilt","山小屋のカウベル:bell","雪のキツネ:fox","山小屋郵便箱:mail","白い水仙:miniPlant","雪のゲート:arch","雪の白ウサギ:snowrabbit"],
+mar:[
+"梅の盆栽:plum","桃色のひな飾り:dolls","小さな縁台:bench","ぼんぼり:bonbori","麻の敷物:floralrug","菜の花畑:tulips","桃の花の吊り飾り:flowerswag","花柄の草履:boots","桃色の障子:shoji","春を待つ巣箱:birdhouse","花の歳時記:books","菜園の支柱:trellis","ひな祭りの扇:fan","縁側のマット:mat","白桃茶:cup","苗運びの車:wheelbarrow","植木ばさみ:tools","ひなあられ:plate","ひな祭り灯:bonbori","桃の花の折り紙:paperstar","ひな人形のオルゴール:musicbox","ひし餅:hishimochi","梅林の電車:miniTrain","花模様の座布団:quilt","春風の呼び鈴:bell","お内裏様:dolls","桃色の郵便箱:mail","梅の鉢:plum","桃の花アーチ:arch","早春の小鳥:bird"],
+apr:[
+"桜の枝の花瓶:sakuraVase","押し花の額:flowerframe","花見の縁台:bench","花見ぼんぼり:bonbori","花見の敷物:floralrug","桜草の花壇:tulips","桜の花飾り:flowerswag","花見の籠:hamper","透かし格子の障子:shoji","ツバメの巣:birdhouse","桜の植物図鑑:books","桜の支柱:trellis","花柄巾着:cloth","桜模様の玄関マット:floralrug","桜茶:cup","花見のお弁当箱:hanami","竹の弁当籠:basket","花見団子:dango","桜の下の灯籠:bonbori","桜モビール:butterfly","桜のオルゴール:musicbox","桜もち:hanami","桜並木の列車:miniTrain","桜の座布団:quilt","小さな春風鈴:bell","桜の陶器:sakuraVase","桜色のポスト:mail","桜の鉢:plum","花見の門:arch","ツバメ:bird"],
+may:[
+"ハーブの寄せ植え:fern","新緑の押し葉額:leafframe","庭仕事ベンチ:bench","庭のランタン:lantern","草原のピクニックラグ:floralrug","チューリップ畑:tulips","鯉のぼりの旗:fish","園芸長靴:boots","格子のカフェカーテン:cafe","鳥の水浴び場:birdbath","植物の観察日記:books","家庭菜園の垣根:trellis","園芸エプロン:apron","編み草の敷物:mat","新茶:cup","苗の手押し車:wheelbarrow","園芸道具:toolbox","柏もち:kashiwa","庭園灯:lantern","折り紙かぶと:kabuto","鳥のオルゴール:musicbox","初夏の苺:fruit","牧場を走る列車:miniTrain","薄い膝掛け:quilt","風車:pinwheel","五月の兜:kabuto","緑のポスト:mail","すずらん:miniPlant","藤棚:arch","草原を走るウサギ:rabbit"],
+jun:[
+"紫陽花の鉢:hydrangea","雨粒のガラス額:globe","籐の雨休み椅子:wicker","硝子の雨灯:glasslamp","雨の日のラグ:mat","紫陽花の花壇:hydrangea","てるてる坊主:teruteru","長靴:boots","水滴模様カーテン:cafe","雨宿りの巣:birdhouse","雨音の絵本:books","川沿いの柵:rail","折りたたみ傘:umbrella","雨を落とすすのこ:deck","梅ソーダ:glass","小舟:boat","梅の収穫籠:basket","雨粒ゼリー:jelly","しずくの灯:glasslamp","てるてるモビール:teruteru","雨音オルゴール:musicbox","梅のシロップ:fruit","雨の小さな電車:miniTrain","雨宿りひざ掛け:quilt","雨の音の風鈴:windchime","カタツムリ:snail","雨色ポスト:mail","紫陽花小鉢:hydrangea","川の木橋:bridge","カエル:frog"],
+jul:[
+"七夕の笹飾り:tanabata","星の刺繍:embroidery","竹の椅子:wicker","七夕提灯:paperlamp","涼しい畳:tatami","笹の小径:tanabata","願い事の短冊:streamers","竹の草履:boots","竹すだれ:bambooShade","竹の水鉢:pond","天体観察ノート:books","竹柵:rail","団扇:fan","縁側すのこ:deck","冷たい麦茶:glass","天の川の小舟:boat","竹製の籠:basket","星型のゼリー:jelly","星の紙灯:paperlamp","星の吹き流し:paperstar","流れ星オルゴール:musicbox","七夕そうめん:soba","星空列車:miniTrain","涼しい座布団:quilt","竹の風鈴:windchime","織姫と彦星:dolls","短冊の郵便箱:mail","笹の鉢:tanabata","竹の門:arch","蛍の小瓶:globe"],
+aug:[
+"ひまわりの花束:sunflower","貝殻の額:shellframe","ビーチチェア:deckchair","ガラスのランタン:glasslamp","縁側の敷物:tatami","ミニひまわり畑:sunflower","夏祭りの提灯:paperlights","麦わら帽子:hat","白い日よけ:awning","水浴びの小鳥:birdbath","昆虫図鑑:books","浜辺の白い柵:rail","朝顔の団扇:fan","木のすのこ:deck","ラムネ:ramune","海辺のボート:boat","虫取り道具:net","かき氷:kakigori","夏祭りの屋台灯:paperlamp","風車:pinwheel","貝殻のオルゴール:musicbox","すいか:melon","海辺のローカル線:miniTrain","夏のクッション:quilt","硝子風鈴:windchime","カニ:crab","青い郵便箱:mail","朝顔鉢:morningglory","つる草のパーゴラ:arch","昼寝の猫:cat"],
+sep:[
+"すすきの花瓶:susuki","満月の額:moon","月を見る座椅子:zaisu","月見の行灯:andon","畳の敷物:tatami","すすきの野原:susuki","月と雁の飾り:leaves","布の履物:boots","月見の障子:shoji","野鳥の餌台:feeder","月の観察ノート:books","野原の竹柵:rail","月を描いた団扇:fan","秋草の玄関マット:mat","栗茶:cup","実りの手押し車:wheelbarrow","栗拾いの籠:basket","月見団子:dango","十五夜の灯籠:andon","お月さま:moon","月のオルゴール:musicbox","栗の甘露煮:fruit","月夜の鉄道:miniTrain","夜風の膝掛け:quilt","風の呼び鈴:bell","月のうさぎ:rabbit","月見の手紙箱:mail","秋の草花:miniPlant","すすきの門:arch","雁の置物:bird"],
+oct:[
+"大きなかぼちゃ:pumpkin","おばけの額:ghost","古いロッキングチェア:rocker","ジャック灯:jack","ハロウィンのラグ:quilt","かぼちゃ畑:pumpkin","コウモリのガーランド:bat","魔女のブーツ:boots","夜色のカーテン:drape","ハロウィンの巣箱:birdhouse","魔法の本:books","古い木柵:rail","魔女の帽子:witchhat","玄関のおばけマット:mat","かぼちゃラテ:cup","かぼちゃ荷車:wheelbarrow","お菓子の籠:basket","キャンディーセット:candy","かぼちゃの灯:jack","コウモリの吊り飾り:bat","不思議なオルゴール:musicbox","かぼちゃパイ:plate","おばけ列車:miniTrain","チェックの膝掛け:quilt","魔女の小鈴:bell","小さなおばけ:ghost","古いポスト:mail","赤い実の鉢:miniPlant","ハロウィンアーチ:arch","黒猫:cat"],
+nov:[
+"紅葉の盆栽:maple","紅葉の額:leafframe","木のロッキングチェア:rocker","落ち葉のランプ:lantern","木の実柄の敷物:quilt","きのこの森:mushrooms","紅葉の葉飾り:leaves","革の散歩靴:boots","紅葉柄のカーテン:drape","鳥の木の実台:feeder","秋の森の図鑑:books","古木の柵:rail","厚いマフラー:scarf","どんぐりの玄関敷物:mat","ほうじ茶:cup","りんご収穫車:wheelbarrow","木の実の籠:basket","栗まんじゅう:plate","木の実の灯籠:lantern","松ぼっくり飾り:pinecone","木の実オルゴール:musicbox","焼き栗:roastnuts","紅葉を走る山の列車:miniTrain","手編みの膝掛け:quilt","木の呼び鈴:bell","リスの木彫り:squirrel","木の郵便箱:mail","紅葉の鉢:maple","葡萄の門:arch","ハリネズミ:hedgehog"]
+};
+const monthRemainder={
+yearend:"雪の飛び石:stonepath|大掃除の物置:hut|冬の松の鉢:miniPlant|雪の町の絵:landscape|年越しこたつ:kotatsu|蝋燭の灯:candle|雪かきスコップ:tools|紅白の旗:flags|迎春の木札:sign|みかんの籠:basket|冬鳥の餌台:feeder|白い雪うさぎ:snowrabbit|年越しの木小屋:hut|雪の風鈴:windchime|雪積もる小池:pond|年末の雪村瓶:globe|凧の風車:pinwheel|軒の小さな灯:lights|年越しそば屋台:cart|折り紙の星:paperstar|年末の振り子時計:clock|雪の町の模型:village|年賀状机:desk|夜空の星飾り:paperstar|雪の眠るキツネ:fox|雪かき道具:tools|ぞうきん:cloth|置き鏡餅:kagamimochi|年末の凧:kite|洗いたての布団:bed|温かい急須:teapot|思い出のカメラ:camera|年賀状:postcard|お掃除の小瓶:bottles|星空の望遠鏡:telescope|年末の駅舎:station|雪の橋:bridge|冬の風見鶏:vane|冬の実:mushrooms|長傘:umbrella|年越しの弁当籠:hamper|冬空の鳥:flock",
+jan:"石畳の参道:stonepath|小さな祠:hut|松の鉢:miniPlant|初日の出の額:landscape|お正月のこたつ:kotatsu|正月の行灯:andon|羽根つき道具:hagoita|水引の短冊:streamers|迎春の木札:sign|福袋の籠:hamper|石の水鉢:birdbath|干支の白ウサギ:rabbit|初詣の茶店:hut|福の鈴:bell|庭の池:pond|初日の出の硝子玉:globe|こま:top|紅白の軒提灯:paperlights|甘酒屋台:cart|扇子:fan|初夢の時計:clock|神社の町模型:village|書き初め机:desk|白い鏡餅:kagamimochi|雪のキツネ:fox|凧の竹竿:kite|小さい達磨:daruma|獅子舞人形:lion|空の凧:kite|和の布団:bed|お屠蘇の急須:teapot|初詣カメラ:camera|初日の出の絵葉書:postcard|金平糖の瓶:bottles|初夢望遠鏡:telescope|初詣の駅:station|神社の太鼓橋:bridge|福鳥の風見鶏:vane|福寿草の花壇:tulips|和傘:umbrella|おせちの籠:hamper|初空の鶴:flock",
+feb:"雪山の踏み石:stonepath|スキー小屋:hut|雪の水仙:miniPlant|雪山の絵:landscape|ココアの台:table|冬夜の蝋燭:candle|スノースコップ:tools|ハートの旗:flags|雪山の看板:sign|毛糸の籠:knit|冬鳥の餌台:feeder|雪だるまの小像:snowrabbit|雪山のロッジ:hut|氷のモビール:paperstar|凍った湖:pond|スノードーム:globe|雪風車:pinwheel|つららの灯:lights|ホットチョコ屋台:cart|雪星:paperstar|山小屋の鳩時計:clock|冬山の村模型:village|チョコ作りの机:desk|小さなチョコ箱:osechi|眠る雪キツネ:fox|スキー板:tools|毛糸の雪うさぎ:snowrabbit|豆まきの籠:basket|雪空の凧:kite|厚手の掛け布団:bed|ココアポット:teapot|雪景色カメラ:camera|雪山絵葉書:postcard|チョコの小瓶:bottles|星の望遠鏡:telescope|登山鉄道駅:station|雪の谷橋:bridge|山の風見鶏:vane|雪の白い実:mushrooms|冬の傘:umbrella|山小屋弁当:hamper|雪山の群鳥:flock",
+mar:"梅花の飛び石:stonepath|苗の小屋:hut|桃の小鉢:plum|梅林の額:landscape|ひな壇の台:table|桃のぼんぼり:bonbori|苗の小スコップ:tools|桃の花ガーランド:flowerswag|ひな祭りの木札:sign|春の花摘み籠:basket|小鳥の餌皿:feeder|桃のウサギ:rabbit|花咲く小民家:hut|桃の風鈴:windchime|春の池:pond|梅のテラリウム:globe|桃風車:pinwheel|ぼんぼりの軒灯:paperlights|ひなあられ屋台:cart|桃の花吊り鉢:plum|春の花時計:clock|桃の町模型:village|絵手紙机:desk|ひし餅の模型:hishimochi|昼寝のウサギ:rabbit|園芸用支柱:tools|布の小雛:dolls|ひな人形:dolls|梅林の小鳥:bird|桃模様のベッド:bed|桃茶ポット:teapot|梅観察カメラ:camera|ひな祭り絵葉書:postcard|花の種瓶:bottles|野鳥の双眼鏡:binoculars|梅の駅舎:station|春の小橋:bridge|小鳥の風見鶏:vane|菜の花花壇:tulips|花の傘:umbrella|ひな祭り弁当:hanami|春の渡り鳥:flock",
+apr:"桜の飛び石:stonepath|花見の東屋:hut|桜の小枝:sakuraVase|桜並木の額:landscape|花見テーブル:table|桜のキャンドル:candle|花見の熊手:tools|桜の花旗:flowerswag|桜の木札:sign|お花見籠:hamper|花びらの水鉢:birdbath|桜蝶:butterfly|桜の茶屋:hut|桜の花モビール:flowerswag|花びらの池:pond|桜の硝子瓶:globe|桜色風車:pinwheel|桜の軒灯:lights|団子屋台:cart|桜の花吊り鉢:miniPlant|桜花時計:clock|桜町の模型:village|花見スケッチ机:desk|小さな桜の花瓶:sakuraVase|草むらで寝る猫:cat|庭のつる支柱:tools|桜の布ウサギ:rabbit|三色団子:dango|桜空の燕:bird|桜色の寝具:bed|花びら茶器:teapot|花見カメラ:camera|桜の絵葉書:postcard|桜のシロップ瓶:bottles|花見双眼鏡:binoculars|桜並木駅:station|花見橋:bridge|燕の風見鶏:vane|桜草花壇:tulips|花びら日傘:umbrella|お花見弁当:hanami|燕たち:flock",
+may:"新緑の石畳:stonepath|園芸温室:hut|すずらんの小鉢:miniPlant|牧場の絵:landscape|庭の茶テーブル:table|ハーブ灯:candle|花壇スコップ:tools|鯉のぼり旗:fish|庭の標識:sign|野菜の籠:basket|鳥の水浴び鉢:birdbath|小鳥の置物:bird|牧場の木小屋:hut|新緑の風鈴:windchime|庭の噴水:fountain|新芽の瓶:globe|緑の風車:pinwheel|若葉の軒灯:lights|新茶屋台:cart|藤の花の吊り鉢:miniPlant|緑の花時計:clock|牧場の模型:village|園芸作業机:desk|小さな兜:kabuto|日なたの猫:cat|菜園の支柱:tools|鯉の小物:fish|菖蒲の花瓶:miniPlant|鯉のぼり:fish|爽やかな寝具:bed|新茶の急須:teapot|花畑カメラ:camera|牧場絵葉書:postcard|ハーブの小瓶:bottles|野鳥双眼鏡:binoculars|牧場の駅:station|草原の橋:bridge|牧場の風見鶏:vane|すずらん花壇:tulips|草原の日傘:umbrella|ピクニック籠:hamper|草原の小鳥:flock",
+jun:"雨の石畳:stonepath|雨宿り小屋:hut|紫陽花の小鉢:hydrangea|雨景色の絵:landscape|読書テーブル:table|しずくの硝子灯:glasslamp|折り畳み傘:umbrella|雨粒の青旗:flags|雨宿りの木札:sign|梅の籠:basket|小さな睡蓮池:pond|かたつむり:snail|水辺の小屋:hut|雫の風鈴:windchime|雨の噴水:fountain|雨粒のテラリウム:globe|水車:pinwheel|雨の軒灯:lights|梅ソーダ屋台:cart|てるてる飾り:teruteru|雨音時計:clock|雨の町の模型:village|読書机:desk|雨粒のガラス瓶:globe|雨宿りカエル:frog|雨の日道具:umbrella|小さなかたつむり:snail|梅のゼリー:jelly|雨上がりの小鳥:bird|涼しいベッド:bed|冷茶ポット:pitcher|雨景色カメラ:camera|紫陽花の絵葉書:postcard|梅シロップ:bottles|雨上がりの双眼鏡:binoculars|雨の駅舎:station|川の橋:bridge|雨の風見鶏:vane|湿った森のきのこ:mushrooms|透明傘:umbrella|雨の日ランチ:hamper|雨上がりの鳥:flock",
+jul:"竹の小径:deck|七夕の東屋:hut|笹の小鉢:tanabata|天の川の絵:landscape|七夕テーブル:table|星の灯:paperlamp|竹の虫取り網:net|星祭りの旗:flags|七夕の木札:sign|竹の弁当籠:hamper|蛍の水鉢:pond|蛍の硝子瓶:globe|七夕の茶店:hut|硝子の星風鈴:windchime|天の川池:pond|星のテラリウム:globe|星風車:pinwheel|短冊の軒灯:paperlights|そうめん屋台:cart|星の吊り飾り:paperstar|七夕の時計:clock|星祭りの村模型:village|願いを書く机:desk|小さな星ゼリー:jelly|夏の小鳥:bird|竹の虫取り道具:net|小さな星:paperstar|彦星の小人形:dolls|星の凧:kite|夏の薄い寝具:bed|ガラスの麦茶器:pitcher|星祭りカメラ:camera|天の川絵葉書:postcard|星砂の瓶:bottles|天体望遠鏡:telescope|星空の駅:station|天の川橋:bridge|星の風見鶏:vane|笹の花壇:tanabata|竹の日傘:umbrella|七夕の竹弁当:hamper|夜空の小鳥:flock",
+aug:"浜辺の木道:deck|海辺の日陰小屋:hut|朝顔の小鉢:morningglory|海景色の絵:landscape|浜辺の藤テーブル:table|海色のランタン:glasslamp|釣竿:net|夏祭り旗:flags|海辺の標識:sign|すいかの籠:melon|海鳥の水鉢:birdbath|浜辺のカニ:crab|海辺の白い家:hut|ガラス風鈴:windchime|海の小噴水:fountain|貝殻の瓶:globe|海風の風車:pinwheel|夏祭り提灯:paperlights|かき氷屋台:cart|小さな扇風機:smallfan|船の時計:clock|港町の模型:village|絵日記机:desk|貝殻のガラス飾り:shellframe|木陰の猫:cat|釣り道具:net|小さなカニ:crab|ラムネ瓶:ramune|海のカモメ:bird|夏の薄掛けベッド:bed|冷茶のピッチャー:pitcher|海カメラ:camera|海の絵葉書:postcard|ラムネの小瓶:bottles|船を見る望遠鏡:telescope|海辺の駅:station|海の桟橋:bridge|海鳥の風見鶏:vane|ひまわりの花壇:sunflower|ビーチパラソル:umbrella|海辺ランチ籠:hamper|カモメの群れ:flock",
+sep:"月見の飛び石:stonepath|月見の東屋:hut|すすきの小鉢:susuki|十五夜の絵:landscape|月見の卓:table|月の行灯:andon|収穫の小熊手:tools|秋草の飾り:leaves|月見の木札:sign|栗の籠:basket|秋の鳥の餌台:feeder|月うさぎ:rabbit|月見の茶店:hut|月の吊り飾り:moon|月を映す池:pond|硝子の満月:globe|秋風車:pinwheel|十五夜の軒灯:paperlights|団子屋台:cart|すすきの小飾り:susuki|月の振り子時計:clock|月夜の村模型:village|俳句の机:desk|満月の硝子飾り:moon|草むらのウサギ:rabbit|栗拾いの道具:tools|月うさぎの人形:rabbit|小さな満月:moon|秋空の雁:bird|秋の寝具:bed|栗茶の急須:teapot|月見カメラ:camera|満月の絵葉書:postcard|栗の蜜瓶:bottles|月見望遠鏡:telescope|月夜の駅:station|月見橋:bridge|雁の風見鶏:vane|すすきの群生:susuki|秋雨の傘:umbrella|月見弁当:hamper|渡る雁:flock",
+oct:"古い石畳:stonepath|魔女の小屋:hut|赤い実の小鉢:miniPlant|月夜の森の絵:landscape|魔女の小卓:table|かぼちゃキャンドル:jack|落ち葉の箒:broom|コウモリの旗:bat|かぼちゃの看板:sign|お菓子籠:candy|おばけの水鉢:pond|かぼちゃ頭:jack|お菓子の家:hut|コウモリ吊り飾り:bat|不思議な池:pond|おばけの硝子瓶:globe|魔女の風車:pinwheel|かぼちゃの軒灯:paperlights|お菓子の屋台:cart|魔女帽子:witchhat|不思議な時計:clock|ハロウィン街模型:village|魔法書を書く机:desk|小さいジャック灯:jack|木陰の黒猫:cat|古い箒:broom|ぬいぐるみ黒猫:cat|キャンディー:candy|コウモリ:bat|魔女のベッド:bed|かぼちゃポット:teapot|夜のカメラ:camera|ハロウィン絵葉書:postcard|魔法の小瓶:bottles|月夜の望遠鏡:telescope|おばけの駅:station|古い木橋:bridge|夜の風見鳥:vane|魔女のきのこ:mushrooms|魔女の日傘:umbrella|お菓子の箱:hamper|コウモリの群れ:flock",
+nov:"落ち葉の飛び石:stonepath|栗の小屋:hut|紅葉の小鉢:maple|紅葉の山の絵:landscape|読書の木テーブル:table|琥珀の蝋燭:candle|落ち葉の熊手:tools|木の実の飾り:leaves|栗の木札:sign|りんごの籠:fruit|どんぐりの餌台:feeder|小さなリス:squirrel|森の木小屋:hut|木の葉の風鈴:windchime|落ち葉の池:pond|紅葉の硝子瓶:globe|紅葉の風車:pinwheel|琥珀の軒灯:lights|焼き栗屋台:cart|紅葉の吹き流し:leaves|森の鳩時計:clock|紅葉の山里模型:village|秋の読書机:desk|焼き栗のお皿:roastnuts|丸まるハリネズミ:hedgehog|薪割り道具:tools|木彫りのリス:squirrel|小さな松ぼっくり:pinecone|紅葉の凧:kite|厚い秋の寝具:bed|ほうじ茶の急須:teapot|紅葉カメラ:camera|紅葉の絵葉書:postcard|木の実のシロップ:bottles|紅葉観察双眼鏡:binoculars|紅葉山の駅:station|渓谷の橋:bridge|秋風の風見鶏:vane|森のきのこ:mushrooms|落ち葉の傘:umbrella|収穫の籠:hamper|秋の渡り鳥:flock"
+};
+
+const monthFull=Object.fromEntries(Object.entries(monthObjects).map(([key,first])=>[key,first.concat(monthRemainder[key].split("|"))]));
+const monthlySignature=(id,t)=>{const i=byId.get(id)?.i;const arr=monthFull[t.key];return arr&&i<arr.length?arr[i]?.replace(': ',':'):null};
+
 function objectFor(id,theme){
  const e=byId.get(id);if(!e)return null;
- const [name,type]=(monthly[theme.key]?.[id]||e.row[2+seasonGroup(theme.key)]).split(':');
+ const [name,type]=(monthlySignature(id,theme)||monthly[theme.key]?.[id]||e.row[2+seasonGroup(theme.key)]).split(':');
  return {id,name,type,zone:e.row[1],index:e.i};
 }
 // Shape primitives use a 100x100 cell, origin at bottom center; slot sizes control depth.
@@ -132,6 +177,7 @@ function animal(g,t,type){
  else if(type==='hedgehog'){for(let i=0;i<9;i++)poly(g,color,[-30+i*5,-25],[-36+i*5,-43-i%2*5],[-23+i*5,-35]);oval(g,18,-26,16,11,'#d8b68c')}
  else if(type==='frog'){oval(g,8,-49,9,9,color);oval(g,25,-47,9,9,color);oval(g,9,-50,3,3,ink);oval(g,24,-48,3,3,ink);}
 }
+function pathKabuto(g,A,F){oval(g,0,-10,37,7,wood);oval(g,0,-28,30,29,A);poly(g,ink,[-33,-28],[33,-28],[40,-9],[-40,-9]);poly(g,gold,[-7,-50],[-30,-89],[-21,-50],[0,-29],[22,-51],[31,-89],[8,-50]);oval(g,0,-36,7,7,F)}
 function art(g,o,t,tm){const type=o.type,A=t.accent,F=t.flower,T=t.tree,season=seasonGroup(t.key);
  switch(type){
  case 'knit':case 'basket':{shadow(g,35);arc(g,wood,5,0,-44,31,30,Math.PI,2*Math.PI);poly(g,woodLight,[-39,-43],[39,-43],[30,-3],[-30,-3]);for(let i=0;i<5;i++)line(g,wood,2,[-33,-35+i*7],[33,-35+i*7]);for(let i=0;i<5;i++){let x=-27+i*13,y=-43-rnd(i+o.index)*17;oval(g,x,y,10,10,type==='knit'?[A,F,cream][i%3]:season===3?'#a06e48':F);if(type==='knit')line(g,cream,2,[x-5,y-4],[x+4,y+5]);else oval(g,x+3,y-11,4,2,T[0],-.5)}break;}
@@ -214,6 +260,46 @@ function art(g,o,t,tm){const type=o.type,A=t.accent,F=t.flower,T=t.tree,season=s
  case 'umbrella':rect(g,-28,-30,56,28,woodLight,4);line(g,wood,4,[0,-14],[0,-86]);poly(g,A,[-40,-61],[-30,-76],[0,-92],[30,-76],[40,-61]);line(g,F,2,[0,-90],[0,-61]);break;
  case 'hamper':shadow(g,43);arc(g,wood,5,0,-40,31,30,Math.PI,2*Math.PI);rect(g,-40,-36,80,32,woodLight,5);rect(g,-43,-44,86,10,A,4);for(let i=0;i<5;i++)line(g,wood,2,[-35,-30+i*5],[35,-30+i*5]);line(g,gold,4,[-17,-43],[-17,-7]);line(g,gold,4,[17,-43],[17,-7]);break;
  case 'flock':{for(let i=0;i<4;i++){let x=-35+i*22,y=-64+Math.sin(i*2)*20,wing=3*Math.sin(tm*.005+i);line(g,T[0],3,[x-10,y-3+wing],[x,y+4],[x+10,y-3-wing]);}break;}
+ case 'broom':{line(g,wood,5,[0,0],[17,-87]);poly(g,'#bc9760',[-17,-27],[17,-27],[29,-2],[-25,-2]);for(let k=0;k<8;k++)line(g,'#8b6c42',1,[-20+k*6,-3],[-11+k*3,-26]);break;}
+ case 'cloth':{poly(g,A,[-35,-77],[32,-77],[32,-9],[-35,-9]);for(let y=-70;y<-12;y+=12)line(g,F,2,[-32,y],[29,y]);break;}
+ case 'shoji':{rect(g,-48,-91,96,87,wood,4);rect(g,-44,-86,88,77,'#f6e6c5',1);for(let x=-25;x<46;x+=23)line(g,wood,2,[x,-86],[x,-9]);for(let y=-66;y<-11;y+=20)line(g,wood,2,[-44,y],[44,y]);break;}
+ case 'soba':{oval(g,0,-11,39,9,'#8a563d');poly(g,'#875038',[-43,-39],[43,-39],[31,-8],[-31,-8]);oval(g,0,-40,43,13,'#5b4030');oval(g,0,-40,34,9,'#b99865');for(let i=0;i<7;i++)arc(g,'#ead2a0',2,-10+i*3,-40,16,5,0,Math.PI*2);line(g,wood,3,[-30,-62],[20,-32]);line(g,woodLight,3,[-25,-65],[25,-35]);break;}
+ case 'osechi':{rect(g,-42,-58,84,53,'#7e443a',4);rect(g,-38,-55,76,7,gold,2);rect(g,-34,-50,68,39,'#4a392f',3);for(let i=0;i<6;i++){let x=-22+i%3*22,y=-43+Math.floor(i/3)*19;oval(g,x,y,9,7,['#dd9146','#f2e1b6','#8c9b62'][i%3]);}break;}
+ case 'shimenawa':{oval(g,0,-49,37,30,'#c4a264');oval(g,0,-49,24,18,cream);for(let k=0;k<14;k++){let a=k*6.283/14;line(g,'#8f7049',2,[Math.cos(a)*26,-49+Math.sin(a)*21],[Math.cos(a+.24)*35,-49+Math.sin(a+.24)*28]);}for(let d of [-1,1])poly(g,cream,[d*14,-24],[d*24,-18],[d*17,-9],[d*25,0],[d*8,-7],[d*12,-15]);break;}
+ case 'kadomatsu':{poly(g,woodLight,[-29,-28],[29,-28],[24,-3],[-24,-3]);for(let i=0;i<3;i++){let x=-15+i*15,y=-66-i%2*22;rect(g,x-6,y,12,-y-24,'#6d9458',2);oval(g,x,y,7,4,'#e9d9a4',-.4);}for(let i=0;i<9;i++)line(g,'#496d49',2,[0,-27],[(i-4)*7,-45-Math.abs(4-i)*3]);break;}
+ case 'lion':{rect(g,-42,-66,84,54,'#bc5140',8);oval(g,0,-45,25,18,'#e3b65d');oval(g,-23,-60,13,13,'#f2e1c2');oval(g,23,-60,13,13,'#f2e1c2');oval(g,-23,-60,5,5,ink);oval(g,23,-60,5,5,ink);rect(g,-25,-27,50,16,cream,3);for(let i=0;i<5;i++)line(g,wood,1,[-16+i*8,-26],[-16+i*8,-12]);break;}
+ case 'zaisu':{rect(g,-36,-81,72,53,A,13);rect(g,-43,-35,86,28,F,9);rect(g,-43,-13,86,8,wood,3);break;}
+ case 'kagamimochi':{rect(g,-34,-5,68,6,wood,2);rect(g,-26,-16,52,12,woodLight,2);oval(g,0,-29,34,16,'#f1e7d2');oval(g,0,-50,25,13,'#fff3dc');oval(g,0,-67,10,10,'#e59c4c');oval(g,6,-76,8,3,'#6f9857',-.45);break;}
+ case 'torii':{for(const x of [-30,30])rect(g,x-5,-85,10,85,'#a95243',2);rect(g,-43,-64,86,7,'#b76450',2);poly(g,ink,[-48,-96],[0,-89],[48,-96],[45,-84],[-45,-84]);rect(g,-43,-80,86,6,'#b75e48',2);break;}
+ case 'cards':{for(let i=0;i<4;i++){g.save();g.translate(-27+i*17,-9);g.rotate((i-1.5)*.12);rect(g,-14,-50,28,47,cream,3);for(let j=0;j<4;j++)line(g,ink,1,[-7+j*4,-40],[-7+j*4,-24]);oval(g,0,-12,7,4,F);g.restore();}break;}
+ case 'hagoita':{poly(g,woodLight,[-31,-91],[31,-91],[23,-25],[9,-19],[7,0],[-7,0],[-9,-19],[-23,-25]);flower(g,0,-61,17,A);flower(g,8,-37,10,F);break;}
+ case 'top':{oval(g,0,-29,38,14,A);poly(g,F,[-38,-30],[38,-30],[0,-2]);rect(g,-4,-63,8,29,wood,2);oval(g,0,-30,25,5,cream);break;}
+ case 'penguin':{oval(g,0,-43,29,43,'#63767d');oval(g,0,-32,20,29,cream);oval(g,-10,-59,3,4,ink);oval(g,10,-59,3,4,ink);poly(g,gold,[-5,-54],[5,-54],[0,-46]);for(let a of [-1,1])oval(g,a*15,-4,14,5,gold);break;}
+ case 'chocolate':{for(let i=0;i<3;i++){let x=-26+i*26,y=-30-i%2*11;oval(g,x-6,y,10,10,'#985e43');oval(g,x+6,y,10,10,'#985e43');poly(g,'#985e43',[x-14,y],[x+14,y],[x,y+19]);line(g,'#deb28f',2,[x-8,y-3],[x+6,y+7]);}break;}
+ case 'plum':case 'sakuraVase':{if(type==='plum'){pot(g,A);}else{oval(g,0,-22,22,22,'#d2c8b6');rect(g,-11,-51,22,24,'#d2c8b6',3);}for(let i=0;i<5;i++){let x=-32+i*16,y=-56-rnd(i+o.index)*29;line(g,wood,2,[0,-38],[x,y]);for(let j=0;j<3;j++)flower(g,x+(j-1)*8,y+j%2*7,8,j%2?F:'#efd0cb','#ca9d79');}break;}
+ case 'bonbori':{line(g,wood,5,[0,0],[0,-63]);oval(g,0,-5,26,5,wood);oval(g,0,-68,29,28,'#f6d6c4');for(let i=0;i<5;i++)line(g,A,1.5,[-20+i*10,-87],[-20+i*10,-49]);rect(g,-24,-94,48,5,wood,2);rect(g,-24,-45,48,5,wood,2);break;}
+ case 'hishimochi':{poly(g,'#779567',[-37,-20],[0,-34],[37,-20],[0,-5]);poly(g,cream,[-37,-30],[0,-44],[37,-30],[0,-15]);poly(g,'#e3a5ae',[-37,-40],[0,-54],[37,-40],[0,-25]);break;}
+ case 'hanami':{rect(g,-42,-48,84,43,wood,5);rect(g,-36,-45,72,34,cream,2);for(let i=0;i<3;i++){oval(g,-22+i*22,-27,10,11,['#f5e1d3','#aaba88','#e6a9b6'][i]);}break;}
+ case 'dango':{line(g,wood,3,[-29,-4],[28,-78]);for(let i=0;i<3;i++)oval(g,-14+i*15,-23-i*20,12,12,['#9fb980','#f5ead6','#e4afb6'][i]);break;}
+ case 'kashiwa':{oval(g,0,-24,40,17,'#6f9667',-.24);oval(g,0,-32,22,15,cream);line(g,'#a4be8a',2,[-30,-14],[28,-35]);break;}
+ case 'kabuto':{pathKabuto(g,A,F);break;}
+ case 'hydrangea':{pot(g,woodLight);for(let i=0;i<4;i++){let x=-22+(i%2)*44,y=-54-Math.floor(i/2)*23;line(g,leaf,3,[0,-35],[x,y]);oval(g,x,y,21,16,'#688f77');for(let j=0;j<14;j++)flower(g,x+(rnd(i*14+j)-.5)*31,y+(rnd(i+j+70)-.5)*24,4,j%2?'#a6b0db':'#bba4d5',cream);}break;}
+ case 'teruteru':{line(g,wood,1,[0,-98],[0,-81]);oval(g,0,-68,18,18,cream);poly(g,cream,[-10,-56],[10,-56],[29,-5],[-29,-5]);line(g,A,3,[-10,-50],[10,-50]);oval(g,-6,-69,2,2,ink);oval(g,6,-69,2,2,ink);break;}
+ case 'jelly':{oval(g,0,-5,39,7,cream);poly(g,A,[-26,-44],[26,-44],[32,-8],[-32,-8]);oval(g,0,-44,26,9,F);oval(g,0,-44,14,4,cream);break;}
+ case 'snail':{oval(g,0,-16,36,12,'#a7b987');oval(g,-6,-37,24,24,'#c6a170');arc(g,wood,3,-6,-37,15,15,0,Math.PI*1.8);oval(g,27,-26,11,11,'#acbc8a');line(g,leaf,2,[20,-36],[18,-50]);line(g,leaf,2,[32,-35],[37,-48]);break;}
+ case 'tanabata':{line(g,'#6f975d',5,[0,-2],[9,-94]);for(let i=0;i<5;i++){let y=-23-i*15,x=i%2?26:-26;line(g,'#6f975d',2,[i,-20-i*15],[x,y-8]);oval(g,x,y-8,18,4,'#9ab97c',i%2?-.4:.4);rect(g,x-4,y,9,22,[A,F,'#d6b96c','#c98f9d'][i%4],1);}break;}
+ case 'sunflower':{pot(g,woodLight);for(let i=0;i<3;i++){let x=-23+i*23,y=-61-i%2*17;line(g,leaf,4,[0,-38],[x,y]);oval(g,x+8,y+19,11,5,leaf,-.5);flower(g,x,y,17,'#eec44f','#835b36',10);}break;}
+ case 'deckchair':{line(g,wood,6,[-36,0],[31,-78]);line(g,wood,6,[30,0],[-20,-48]);poly(g,A,[-25,-65],[31,-77],[8,-25],[-40,-21]);for(let k=0;k<4;k++)line(g,cream,3,[-22+k*12,-61-k*2],[-34+k*12,-25]);break;}
+ case 'awning':{poly(g,A,[-45,-88],[45,-88],[50,-50],[-50,-50]);for(let i=0;i<5;i++)poly(g,cream,[-41+i*19,-88],[-32+i*19,-88],[-31+i*19,-50],[-41+i*19,-50]);break;}
+ case 'ramune':{rect(g,-21,-61,42,59,'#8ab8c5',9);rect(g,-13,-83,26,24,'#a6d2d7',5);rect(g,-15,-87,30,7,'#e8e8dc',2);oval(g,0,-68,8,8,'#f2ece2');rect(g,-19,-38,38,21,cream,3);oval(g,0,-27,8,7,A);break;}
+ case 'kakigori':{poly(g,A,[-38,-29],[38,-29],[18,-3],[-18,-3]);oval(g,0,-30,38,10,cream);oval(g,0,-48,31,26,'#f9eadc');for(let k=0;k<18;k++)oval(g,(rnd(k)-.5)*43,-45-rnd(k+9)*22,4,3,F);line(g,woodLight,2,[27,-30],[37,-76]);break;}
+ case 'susuki':{pot(g,woodLight);for(let i=0;i<7;i++){let x=-29+i*10,y=-67-rnd(i+2)*22;line(g,'#9a885e',2,[0,-34],[x,y]);oval(g,x,y,4,15,'#e0cb94',i%2?.35:-.35);}break;}
+ case 'jack':{oval(g,0,-35,39,31,'#b46936');oval(g,-12,-35,25,32,'#db9144');oval(g,12,-35,25,32,'#e5a34c');line(g,leaf,5,[0,-64],[5,-79]);poly(g,'#6b412f',[-20,-43],[-8,-57],[-2,-43]);poly(g,'#6b412f',[2,-43],[12,-57],[22,-43]);poly(g,'#6b412f',[-22,-28],[0,-17],[22,-28],[15,-11],[-16,-11]);break;}
+ case 'bat':{poly(g,'#6b5366',[-45,-71],[-24,-59],[-9,-71],[0,-57],[9,-71],[24,-59],[45,-71],[37,-41],[20,-48],[13,-30],[0,-41],[-13,-30],[-20,-48],[-37,-41]);oval(g,0,-50,9,13,'#6b5366');for(let x of [-4,4])oval(g,x,-53,1.8,2,cream);break;}
+ case 'witchhat':{oval(g,0,-9,44,10,'#534354');poly(g,'#695268',[-28,-12],[-12,-60],[15,-97],[9,-48],[27,-12]);rect(g,-27,-23,54,10,A,1);rect(g,-7,-25,14,13,gold,2);break;}
+ case 'candy':{for(let i=0;i<4;i++){let x=-30+i*20,y=-21-i%2*20;oval(g,x,y,10,10,i%2?F:A);poly(g,cream,[x-8,y],[x-20,y-9],[x-20,y+9]);poly(g,cream,[x+8,y],[x+20,y-9],[x+20,y+9]);}break;}
+ case 'pinecone':case 'roastnuts':{for(let i=0;i<3;i++){let x=-26+i*26,y=-22-i%2*14;oval(g,x,y,12,18,'#936444');for(let k=0;k<4;k++)line(g,'#c39566',2,[x-8,y-10+k*6],[x,y-5+k*6],[x+8,y-10+k*6]);}break;}
+
  case 'ghost':oval(g,0,-44,30,37,cream);poly(g,cream,[-30,-24],[-30,-2],[-15,-10],[0,-2],[15,-10],[30,-2],[30,-25]);oval(g,-9,-46,3,5,ink);oval(g,9,-46,3,5,ink);break;
  }
 }
@@ -222,20 +308,20 @@ function art(g,o,t,tm){const type=o.type,A=t.accent,F=t.flower,T=t.tree,season=s
 const positions={
  mantle:[[333,693,36,34],[377,693,36,36],[422,693,36,30],[466,693,36,34],[512,693,36,36],[556,693,36,34],[601,693,36,35],[648,693,36,36]],
  loft:[[337,649,38,39],[386,649,38,38],[429,649,38,35],[584,649,38,35],[632,649,38,39],[680,649,38,36]],
- wall:[[202,770,40,44],[255,770,40,42],[202,817,38,41],[255,817,38,40],[291,817,25,36]],
- floor:[[287,916,39,49],[197,925,31,33],[283,952,30,29]],
- seat:[[794,918,67,94]],seatTop:[[794,897,42,24]],rug:[[760,943,115,25]],table:[[709,918,52,52]],desk:[[853,918,40,56]],bed:[[609,609,102,45]],
+ wall:[[198,750,35,35],[242,750,38,37],[292,750,28,31],[215,792,39,37],[270,792,39,36]],
+ floor:[[286,914,44,54],[198,935,40,38],[272,950,38,34]],
+ seat:[[794,918,67,94]],seatTop:[[794,897,42,24]],rug:[[773,945,179,32]],table:[[709,918,52,52]],desk:[[853,918,40,56]],bed:[[609,609,102,45]],
  sill:[[743,798,26,27],[779,798,26,27],[815,798,26,27],[843,798,23,25]],
  windowShade:[[781,737,100,78]],windowHang:[[858,767,18,58]],
  threshold:[[990,946,76,17]],porch:[[910,806,33,35],[1070,813,34,35],[910,861,31,47],[1070,870,29,45]],
- extraShelf:[[365,570,35,34],[415,570,35,34],[669,565,38,33]],extraWall:[[302,650,30,33],[720,656,35,35]],ridge:[[1167,775,46,44],[1281,765,55,35],[1500,785,28,49]],leftExtras:[[17,907,27,30],[91,937,32,47],[35,993,37,31]],skyExtra:[[1391,611,82,35]],roof:[[1005,750,102,29]],path:[[1227,1016,98,16]],skyGarden:[[1460,665,58,78]],
+ extraShelf:[[365,570,35,34],[415,570,35,34],[669,565,38,33]],extraWall:[[302,650,30,33],[720,656,35,35]],ridge:[[1167,813,46,44],[1281,812,55,35],[1500,815,28,49]],leftExtras:[[17,907,27,30],[91,937,32,47],[35,993,37,31]],skyExtra:[[1391,611,82,35]],roof:[[1005,750,102,29]],path:[[1227,1016,98,16]],skyGarden:[[1460,665,58,78]],
  back:[[1140,858,50,65],[1204,850,52,58],[1270,842,53,63],[1338,850,58,69],[1411,840,54,68],[1483,860,50,61],[53,875,42,55]],
  garden:[[1140,910,44,42],[1209,910,45,49],[1278,903,48,44],[1347,914,48,55],[1418,907,50,50],[1489,917,46,45]],
  yard:[[1138,1000,44,44],[1201,972,49,45],[1323,990,54,55],[1390,978,48,48],[1460,1001,50,43],[1505,974,40,44]]
 };
 const grouped=new Map();for(const r of rows){const group=grouped.get(r[1])||[];group.push(r[0]);grouped.set(r[1],group)}
 const slots=id=>{const z=byId.get(id)?.row[1];return z?positions[z]:null};
-function slotFor(o,t){const group=grouped.get(o.zone),slots=positions[o.zone],idx=group.indexOf(o.id),offset=seasonGroup(t.key),n=slots.length;let k=(idx+offset)%n;if(group.length>n)throw Error('layout capacity '+o.zone);let [x,y,w,h]=slots[k];
+function slotFor(o,t){const group=grouped.get(o.zone),slots=positions[o.zone],idx=group.indexOf(o.id),offset=seasonGroup(t.key),n=slots.length;const monthlyOffset=["yearend","jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov"].indexOf(t.key);let k=(idx+Math.max(0,monthlyOffset))%n;if(group.length>n)throw Error('layout capacity '+o.zone);let [x,y,w,h]=slots[k];
  // The four major themes place the large seating furniture in distinct, usable arrangements.
  if(o.zone==='seat'&&offset===1){x=789;w=66;h=66;}
  if(o.zone==='seat'&&offset===2){x=797;w=61;h=87;}
@@ -243,6 +329,16 @@ function slotFor(o,t){const group=grouped.get(o.zone),slots=positions[o.zone],id
  if(o.zone==='seatTop'){x=offset===1?789:offset===0?794:797;y=offset===1?904:900;}
  if(o.zone==='table'&&offset===2){x=709;w=47;h=53;}
  if(o.zone==='desk'&&offset===3){x=853;h=50;}
+ // Substantial focal furniture, like the Christmas tree and sofa.
+ if(o.id==='tree'){x=235;y=914;w=115;h=128;if(['broom','knit','pumpkin'].includes(o.type)){w=90;h=108;}}
+ if(o.id==='basket'){x=289;y=950;w=39;h=37;}
+ if(o.id==='sock-mouse'){x=186;y=950;w=40;h=36;}
+ if(o.zone==='seat'){x=789;y=916;w=133;h=['jan','sep'].includes(t.key)?100:128;}
+ if(o.zone==='seatTop'){x=789;y=['jan','sep'].includes(t.key)?885:891;w=78;h=29;}
+ if(o.zone==='table'){x=701;y=920;w=52;h=57;}
+ if(o.zone==='desk'){x=867;y=920;w=36;h=57;}
+ if(o.id==='bed'){x=609;y=610;w=108;h=56;}
+ if(o.id==='snowman'&&['hydrangea','sunflower','susuki','pumpkin','mushrooms','tulips','snowrabbit','penguin','kagamimochi','tanabata'].includes(o.type)){w=57;h=72;}
  if(o.zone==='back'&&['arch','trellis','hut'].includes(o.type)){w=Math.min(61,w+9);h+=14;}
  if(o.zone==='yard'&&['cart','wheelbarrow','fountain','pond'].includes(o.type)){w=Math.min(63,w+9);h+=5;}
  if(o.zone==='garden'&&['snowrabbit','tulips','bigPlant','pumpkin','scarecrow'].includes(o.type)){w=Math.min(59,w+9);h+=7;}
@@ -253,7 +349,7 @@ function paint(g,tm,t,owned,claimed,created){if(t.key==='christmas')return;
  if(owned.has('bed'))shelf(g,609,610,113);
  const ordered=['roof','ridge','back','extraShelf','loft','bed','extraWall','wall','windowShade','sill','windowHang','mantle','porch','garden','rug','threshold','table','desk','seat','seatTop','floor','leftExtras','yard','path','skyGarden','skyExtra'];
  const ex=grouped.get('extraShelf');if(ex.some(id=>owned.has(id))){shelf(g,391,571,104);shelf(g,669,566,44);}if(owned.has('herb-bottles'))shelf(g,302,651,34);if(owned.has('telescope'))shelf(g,720,657,39);
- for(const zone of ordered)for(const id of grouped.get(zone)||[]){if(!owned.has(id))continue;const o=objectFor(id,t);let [x,y,w,h]=slotFor(o,t);g.save();g.translate(x,y);g.scale(w/100,h/100);if(created===id)g.globalAlpha=.85;art(g,o,t,tm);g.restore();}
+ for(const zone of ordered)for(const id of grouped.get(zone)||[]){if(!owned.has(id))continue;const o=objectFor(id,t);let [x,y,w,h]=slotFor(o,t);g.save();g.translate(x,y);if(zone==='skyGarden'){g.translate(Math.sin(tm*.0015)*9,Math.sin(tm*.0012)*5);g.rotate(Math.sin(tm*.001)*.1)}if(zone==='windowHang'||o.type==='streamers'||o.type==='teruteru'){g.rotate(Math.sin(tm*.002+o.index)*.035)}g.scale(w/100,h/100);if(created===id)g.globalAlpha=.85;art(g,o,t,tm);g.restore();}
  // The special door rewards get their own three display spots and seasonal interpretations.
  if(claimed>=1){g.save();g.translate(701,763);g.scale(.22,.31);art(g,{type:'paperstar',id:'reward1',index:61},t,tm);g.restore();}
  if(claimed>=2){g.save();g.translate(56,915);g.scale(.42,.43);art(g,{type:['snowrabbit','rabbit','frog','hedgehog'][seasonGroup(t.key)],id:'reward2',index:62},t,tm);g.restore();}
