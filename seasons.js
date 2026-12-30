@@ -62,11 +62,8 @@ function originalHouse(t,winter){
   if(!snow)continue;
   if(y>929){d[i+3]=0;continue;} // exposed earth instead of white snow on the threshold
   if(y>795)continue;
-  // Follow the roof's original curved slope with subtle staggered individual shingle joints.
-  const roofY=x<525?679-(x-110)*.72:x<924?381+(x-525)*.766:686+(x-924)*.31;
-  let depth=y-roofY,row=Math.floor(depth/14),along=x+(row%2?22:0);
-  const across=((depth%14)+14)%14,join=((along%43)+43)%43;
-  const shading=(r+gg+b-722)*.22 + (across<1.4?-12:across<3?8:0) + (join<1.3?-8:0)+Math.sin(x*.23+y*.11)*1.9;
+  // Keep the illustration's natural light and texture, without added stripe or joint lines.
+  const shading=(r+gg+b-722)*.22 + Math.sin(x*.23+y*.11)*1.9;
   d[i]=Math.min(255,palette[0]+shading);d[i+1]=Math.min(255,palette[1]+shading);d[i+2]=Math.min(255,palette[2]+shading);
  }
  h.putImageData(image,0,0);houseLayers.set(key,c);return c;
